@@ -77,7 +77,11 @@ def get_path_value(obj, path):
 
 
 def set_if_changed(obj, path, value):
-    """Set a dotted attribute path only when the form value is given and differs from the current value."""
+    """Update the value at a dotted path when the form value changes.
+
+    A form value of None preserves the stored value. Numeric comparisons allow a
+    relative tolerance of 1e-12 so rounding in the form preserves the stored precision.
+    """
     if value is None:
         return
     current = get_path_value(obj, path)

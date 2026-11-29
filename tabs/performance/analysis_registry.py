@@ -227,6 +227,8 @@ def format_load_trim(result):
 
 
 def format_aerostructures(result):
+    # For flight condition 0, node -1 is the wingtip. Component 2 gives vertical
+    # displacement in the deflection array, and component 1 gives rotation about y.
     return [
         ("Aircraft CL", f"{result.lift_coefficient[0, 0]:.4f}", ""),
         ("Tip Deflection", f"{result.deflection[0, -1, 2]:.4f}", "m"),

@@ -355,8 +355,9 @@ def assign_saved_values(target, saved):
     """Copy values read from JSON onto a freshly built RCAIDE object.
 
     Typed children replace the default whole, keeping their saved class. Plain data children merge key by key,
-    so runtime objects the class builds and JSON stores as null (interpolators, functions) are kept. A plain data
-    child saved from another class than the default (a wing's structural material) is merged onto its saved class.
+    so runtime objects the class builds and JSON stores as null (interpolators, functions) are kept.
+    If a plain data child has a different restorable class than its default (for example, a wing material),
+    create an instance of the saved class, then copy the saved fields onto that instance.
     """
     for key, value in saved.items():
         if key in _SKIP_KEYS:
@@ -875,9 +876,11 @@ def _distributor_tags(component):
     """Return the distributor tags in a component's RCAIDE assigned_distributors."""
     assigned = component.get('assigned_distributors')
     if is_unit_argument_pair(assigned):
+        # Unwrap the saved [value, unit index] pair to get the distributor groups.
         assigned = assigned[0]
     if not assigned or not isinstance(assigned, list):
         return []
+    # The GUI reads the tags from the first distributor group.
     return [tag for tag in assigned[0] if isinstance(tag, str)]
 
 

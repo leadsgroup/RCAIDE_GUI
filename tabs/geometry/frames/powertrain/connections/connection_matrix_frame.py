@@ -26,9 +26,9 @@ class ConnectionMatrixFrame(QWidget):
     """Connection matrix between distributors (columns) and components (rows).
 
     Rows are grouped into Propulsors, Energy Sources, Converters and Flight
-    Systems.  A ticked checkbox at [row, col] means that component is connected
-    to that distributor, i.e. the distributor tag appears in the component's
-    RCAIDE ``assigned_distributors``.
+    Systems. A checked box shows a connection to the distributor in that column.
+    A battery pack's row shows both the pack's electrical connections and the
+    coolant connections stored on its modules.
 
     Call ``refresh()`` after component lists change to rebuild the grid while
     preserving existing checkbox states for components whose names haven't changed.

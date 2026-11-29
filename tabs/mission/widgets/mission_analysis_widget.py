@@ -208,7 +208,8 @@ class MissionAnalysisWidget(TabWidget):
                     existing = loaded[widget.analysis_key]
 
                 if existing is None:
-                    # a new analysis, unless this configuration had none and the user did not just enable it
+                    # On the first save for this configuration, include each enabled analysis.
+                    # On later saves, add a missing analysis only if the user just enabled it.
                     if enabled and (loaded is None or enabled_changed):
                         analysis = widget.create_analysis(config)
                         if analysis is not None:

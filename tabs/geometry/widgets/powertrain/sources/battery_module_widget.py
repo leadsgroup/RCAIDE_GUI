@@ -142,11 +142,11 @@ class BatteryModuleWidget(GeometryDataWidget):
         cls = _BATTERY_CLASS_MAP.get(chemistry,
               RCAIDE.Library.Components.Powertrain.Sources.Batteries.Modules.Generic_Battery_Module)
         # Start from the loaded module (same chemistry) so settings the form does not show are kept
-        module = cls()
+        module = None
         if self.loaded_component is not None:
-            loaded = rcaide_io.component_from_dict(self.loaded_component)
-            if type(loaded) is cls:
-                module = loaded
+            module = rcaide_io.component_from_dict(self.loaded_component)
+        if type(module) is not cls:
+            module = cls()
         module.tag = data["Source Name"]
         if fields_si:
             module.capacity = fields_si.get("Capacity", [0.0])[0]

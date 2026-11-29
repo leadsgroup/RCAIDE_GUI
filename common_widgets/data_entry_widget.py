@@ -1,4 +1,4 @@
-# RCAIDE_GUI/tabs/visualize_geometry/features/axes_gizmo.py
+# RCAIDE_GUI/common_widgets/data_entry_widget.py
 
 # Created: M Clarke, LEADS, 2024
 # Python imports
@@ -197,6 +197,7 @@ class DataEntryWidget(QWidget):
                 self.data_fields[key][1].set_index(0)
 
     def get_values(self):
+        """Return each field's value and unit index, with measurements in the displayed units."""
         data = {}
         for i, label in enumerate(self.data_fields.keys()):
             # Find corresponding unit
@@ -245,6 +246,7 @@ class DataEntryWidget(QWidget):
         return data
 
     def get_values_si(self):
+        """Return each field's value and selected unit index, with measurements converted to base units."""
         data = {}
         for i, label in enumerate(self.data_fields.keys()):
             if self.data_units_labels[i][1] == Units.Boolean:

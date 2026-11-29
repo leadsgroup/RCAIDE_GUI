@@ -47,7 +47,7 @@ class AnalysisDataWidget(QWidget):
         return []
 
     def selection(self):
-        """The RCAIDE analysis class chosen in the form, for panels that offer a choice."""
+        """Return the selected option's index or text, or None for panels without a selector."""
         return None
 
     def select_analysis(self, analysis):

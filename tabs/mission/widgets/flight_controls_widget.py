@@ -19,7 +19,7 @@ import rcaide_io
 
 
 def same_propulsors(groups, selected):
-    """True when the propulsor groups hold exactly the selected propulsors."""
+    """Compare the saved propulsor names with the flat GUI selection, ignoring order and group boundaries."""
     if not groups:
         return False
     return sorted(name for group in groups for name in group) == sorted(selected)

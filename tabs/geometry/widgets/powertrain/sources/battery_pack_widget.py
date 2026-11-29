@@ -140,10 +140,11 @@ class BatteryPackWidget(GeometryDataWidget):
 
     def create_rcaide_structure(self, data, fields_si, modules):
         # Start from the loaded pack so settings the form does not show are kept; modules come from the module editors
-        pack = RCAIDE.Library.Components.Powertrain.Sources.Batteries.Battery_Pack()
         if self.loaded_component is not None:
             pack = rcaide_io.component_from_dict(self.loaded_component)
             pack.modules = RCAIDE.Framework.Core.Container()
+        else:
+            pack = RCAIDE.Library.Components.Powertrain.Sources.Batteries.Battery_Pack()
         pack.tag                                   = data["Source Name"]
         pack.battery_module_electric_configuration = data["Module Configuration"]
         pack.charging_c_rate                       = fields_si.get("Charging C-Rate",   [1.0])[0]

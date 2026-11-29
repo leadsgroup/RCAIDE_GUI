@@ -28,19 +28,19 @@ class FuelTankWidget(GeometryDataWidget):
     GEOMETRY_TYPES = ['cylindrical', 'conformal', 'prismatic']
 
     _TANK_CLASS = {
-        'Fuel Tank':         lambda: RCAIDE.Library.Components.Powertrain.Sources.Fuel_Tanks.Fuel_Tank(),
-        'Non-Integral Tank': lambda: RCAIDE.Library.Components.Powertrain.Sources.Fuel_Tanks.Non_Integral_Tank(),
-        'Integral Tank':     lambda: RCAIDE.Library.Components.Powertrain.Sources.Fuel_Tanks.Integral_Tank(),
-        'Cryogenic Tank':    lambda: RCAIDE.Library.Components.Powertrain.Sources.Fuel_Tanks.Cryogenic_Tank(),
+        'Fuel Tank':         'Fuel_Tank',
+        'Non-Integral Tank': 'Non_Integral_Tank',
+        'Integral Tank':     'Integral_Tank',
+        'Cryogenic Tank':    'Cryogenic_Tank',
     }
 
     _FUEL_CLASS = {
-        'Jet A1':             lambda: RCAIDE.Library.Attributes.Propellants.Jet_A1(),
-        'Jet A':              lambda: RCAIDE.Library.Attributes.Propellants.Jet_A(),
-        'JP7':                lambda: RCAIDE.Library.Attributes.Propellants.JP7(),
-        'Aviation Gasoline':  lambda: RCAIDE.Library.Attributes.Propellants.Aviation_Gasoline(),
-        'Liquid Hydrogen':    lambda: RCAIDE.Library.Attributes.Propellants.Liquid_Hydrogen(),
-        'Liquid Natural Gas': lambda: RCAIDE.Library.Attributes.Propellants.Liquid_Natural_Gas(),
+        'Jet A1':             'Jet_A1',
+        'Jet A':              'Jet_A',
+        'JP7':                'JP7',
+        'Aviation Gasoline':  'Aviation_Gasoline',
+        'Liquid Hydrogen':    'Liquid_Hydrogen',
+        'Liquid Natural Gas': 'Liquid_Natural_Gas',
     }
 
     def __init__(self, index, on_delete, data_values=None):
@@ -224,15 +224,15 @@ class FuelTankWidget(GeometryDataWidget):
 
     def base_tank(self, tank_type, fuel_type):
         """Return the loaded tank and fuel when the selected types still match them, else new ones."""
-        tank = self._TANK_CLASS[tank_type]()
-        fuel = self._FUEL_CLASS[fuel_type]()
+        tank_class = getattr(RCAIDE.Library.Components.Powertrain.Sources.Fuel_Tanks, self._TANK_CLASS[tank_type])
+        fuel_class = getattr(RCAIDE.Library.Attributes.Propellants, self._FUEL_CLASS[fuel_type])
         if self.loaded_component is not None:
             loaded = rcaide_io.component_from_dict(self.loaded_component)
-            if type(loaded) is type(tank):
-                tank = loaded
-                if type(loaded.get('fuel')) is type(fuel):
-                    fuel = loaded.fuel
-        return tank, fuel
+            if type(loaded) is tank_class:
+                if type(loaded.get('fuel')) is fuel_class:
+                    return loaded, loaded.fuel
+                return loaded, fuel_class()
+        return tank_class(), fuel_class()
 
     def create_rcaide_structure(self, data):
         name      = data.get('Source Name', '')

@@ -362,19 +362,19 @@ class TurbofanWidget(QWidget):
         n_data = data.get("nacelle_si", {})
         n_type = n_data.get("Nacelle Type", "Select Nacelle Type")
         if n_type != "Select Nacelle Type":
-            if (n_type == "Generic Nacelle"):
-                nacelle = RCAIDE.Library.Components.Nacelles.Nacelle()
-            elif (n_type == "Stack Nacelle"):
-                nacelle = RCAIDE.Library.Components.Nacelles.Stack_Nacelle()
-            elif (n_type == "Body of Revolution"):
-                nacelle = RCAIDE.Library.Components.Nacelles.Body_of_Revolution_Nacelle()
+            if n_type == "Stack Nacelle":
+                nacelle_class = RCAIDE.Library.Components.Nacelles.Stack_Nacelle
+            elif n_type == "Body of Revolution":
+                nacelle_class = RCAIDE.Library.Components.Nacelles.Body_of_Revolution_Nacelle
             else:
-                nacelle = RCAIDE.Library.Components.Nacelles.Nacelle() #set as default
-            nacelle.tag = str(data["Propulsor Tag"]) + "_nacelle"
+                nacelle_class = RCAIDE.Library.Components.Nacelles.Nacelle
 
             # Keep the loaded nacelle (tag, airfoil, other settings) when its type is unchanged
-            if type(loaded_nacelle) is type(nacelle):
+            if type(loaded_nacelle) is nacelle_class:
                 nacelle = loaded_nacelle
+            else:
+                nacelle = nacelle_class()
+                nacelle.tag = str(data["Propulsor Tag"]) + "_nacelle"
         
             nacelle.length          = n_data["Nacelle Length"][0]
             nacelle.inlet_diameter  = n_data["Inlet Diameter"][0]
