@@ -355,7 +355,8 @@ def assign_saved_values(target, saved):
     """Copy values read from JSON onto a freshly built RCAIDE object.
 
     Typed children replace the default whole, keeping their saved class. Plain data children merge key by key,
-    so runtime objects the class builds and JSON stores as null (interpolators, functions) are kept.
+    so runtime objects the class builds and JSON stores as null (interpolators, functions) are kept. A plain data
+    child saved from another class than the default (a wing's structural material) is merged onto its saved class.
     """
     for key, value in saved.items():
         if key in _SKIP_KEYS:
@@ -364,6 +365,10 @@ def assign_saved_values(target, saved):
         if is_unsaved_runtime_object(value, default):
             continue
         if is_plain_data(value) and is_mapping(default) and type(default) is not dict:
+            saved_class = _class_for_type_string(_type_str(value))
+            if is_restorable_class(saved_class) and saved_class is not type(default):
+                default     = saved_class()
+                target[key] = default
             assign_saved_values(default, value)
         else:
             target[key] = value
@@ -944,7 +949,10 @@ def vehicle_dict_to_ui_list_structure(vehicle_dict):
     from tabs.geometry.frames.powertrain.powertrain_frame import PowertrainFrame
     from tabs.geometry.frames.wings.wings_frame import WingsFrame
 
+    default_segment_structural = RCAIDE.Library.Components.Wings.Segments.Segment().structural
+
     def wing_segment_to_ui(segment):
+        structural   = segment.get("structural", {}) or {}
         airfoil      = segment.get("airfoil", {}) or {}
         af_type_str  = airfoil.get("__type__", "") if isinstance(airfoil, dict) else ""
         af_class     = af_type_str.rsplit(".", 1)[-1] if af_type_str else ""
@@ -968,6 +976,8 @@ def vehicle_dict_to_ui_list_structure(vehicle_dict):
             "Quarter Chord Sweep":   [segment.get("sweeps", {}).get("quarter_chord", 0), 0],
             "Has Fuel Tank":         [bool(segment.get("Fuel_Tank")), 0],
             "Has Aft Fuel Tank":     [bool(segment.get("Aft_Fuel_Tank")), 0],
+            "Front Spar Percent Chord": [structural.get("front_spar_percent_chord", default_segment_structural.front_spar_percent_chord), 0],
+            "Rear Spar Percent Chord":  [structural.get("rear_spar_percent_chord", default_segment_structural.rear_spar_percent_chord), 0],
             "Airfoil Type":          af_ui_type,
             "Airfoil Code":          naca_code or "",
             "Airfoil Coordinate File Path": coord_file or "",
@@ -1140,6 +1150,7 @@ def vehicle_dict_to_ui_list_structure(vehicle_dict):
                 ui_dict["Exposed Root Chord Offset"] = [component_dict.get("exposed_root_chord_offset", 0), 0]
 
             ui_dict.setdefault("wing_type", wing_type_label_for_ui(component_dict))
+            ui_dict.update(frame_class.structure_to_ui(component_dict.get("structural", {}) or {}))
 
             segments = ui_dict.pop("segments", {})
             if isinstance(segments, dict):

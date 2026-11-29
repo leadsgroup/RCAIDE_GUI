@@ -12,7 +12,8 @@ from utilities import create_line_bar
 # Costs Widget
 # ------------------------------------------------------------------------------
 class CostsWidget(AnalysisDataWidget):
-    title = "Costs"
+    title        = "Costs"
+    analysis_key = "costs"
 
     def __init__(self):
         super().__init__()

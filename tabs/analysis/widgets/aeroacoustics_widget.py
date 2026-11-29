@@ -19,7 +19,8 @@ from PyQt6.QtWidgets import QWidget, QLabel, QVBoxLayout, QComboBox
 # Aeroacoustics Widget
 # ------------------------------------------------------------------------------
 class AeroacousticsWidget(AnalysisDataWidget):
-    title = "Acoustics"
+    title        = "Acoustics"
+    analysis_key = "aeroacoustics"
 
     _defaults = [
         {
@@ -108,7 +109,7 @@ class AeroacousticsWidget(AnalysisDataWidget):
 
             rcaide_label = data_unit_label[-1]
             user_label = data_unit_label[0]
-            set_data(settings, rcaide_label, values_si[user_label])
+            set_data(settings, rcaide_label, values_si[user_label][0])
 
         phi_upper_bound = values_si["Noise Hemisphere Phi Upper Bound"][0]
         phi_lower_bound = values_si["Noise Hemisphere Phi Lower Bound"][0]
@@ -124,16 +125,43 @@ class AeroacousticsWidget(AnalysisDataWidget):
  
         return aeroacoustics
     
-    def get_values(self):
-        data = self.data_entry_widget.get_values()
-        data["analysis_num"] = self.analysis_selector.currentIndex()
-        return data
-    
-    def load_values(self, values):
-        super().load_values(values)
-        self.analysis_selector.setCurrentIndex(values["analysis_num"])
-        self.on_analysis_change(values["analysis_num"])
-        self.data_entry_widget.load_data(values)
+    def settings_fields(self):
+        # the hemisphere angle bounds have two fields each for one RCAIDE setting, and are handled below
+        fields = self.data_units_labels[self.analysis_selector.currentIndex()]
+        return [field for field in fields if len(field) == 3]
+
+    def selection(self):
+        return self.analysis_selector.currentIndex()
+
+    def select_analysis(self, analysis):
+        if type(analysis) is RCAIDE.Framework.Analyses.Aeroacoustics.Semi_Empirical:
+            self.analysis_selector.setCurrentIndex(0)
+        elif type(analysis) is RCAIDE.Framework.Analyses.Aeroacoustics.Physics_Based_Frequency_Domain:
+            self.analysis_selector.setCurrentIndex(1)
+
+    def load_analysis(self, analysis):
+        super().load_analysis(analysis)
+        bounds = {}
+        phi    = analysis.settings.noise_hemisphere_phi_angle_bounds
+        theta  = analysis.settings.noise_hemisphere_theta_angle_bounds
+        if phi is not None:
+            bounds["Noise Hemisphere Phi Lower Bound"]   = [phi[0], 0]
+            bounds["Noise Hemisphere Phi Upper Bound"]   = [phi[1], 0]
+        if theta is not None:
+            bounds["Noise Hemisphere Theta Lower Bound"] = [theta[0], 0]
+            bounds["Noise Hemisphere Theta Upper Bound"] = [theta[1], 0]
+        self.data_entry_widget.load_data(bounds)
+        self.mark_loaded()
+
+    def write_changes(self, analysis):
+        super().write_changes(analysis)
+        values = self.form_values()
+        loaded = self.loaded_values
+        for angle in ("Phi", "Theta"):
+            lower = "Noise Hemisphere " + angle + " Lower Bound"
+            upper = "Noise Hemisphere " + angle + " Upper Bound"
+            if values[lower][0] != loaded[lower][0] or values[upper][0] != loaded[upper][0]:
+                analysis.settings["noise_hemisphere_" + angle.lower() + "_angle_bounds"] = [values[lower][0], values[upper][0]]
 
     data_units_labels = [
         [

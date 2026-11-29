@@ -18,6 +18,8 @@ from PyQt6.QtWidgets import QWidget, QLabel, QVBoxLayout
 # Energy Widget
 # ------------------------------------------------------------------------------
 class EnergyWidget(AnalysisDataWidget):
+    analysis_key = "energy"
+
     def __init__(self):
         super(EnergyWidget, self).__init__()
         self.main_layout = QVBoxLayout()

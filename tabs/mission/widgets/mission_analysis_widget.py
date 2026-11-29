@@ -13,6 +13,7 @@ from tabs import TabWidget
 from utilities import create_scroll_area
 import rcaide_io
 import RCAIDE
+from RCAIDE.Input_Output.export_data import _build_analysis_data as build_analysis_data
 
 # ============================================================
 #  Full Functional Analysis Widget (used by Mission tab)
@@ -32,6 +33,7 @@ class MissionAnalysisWidget(TabWidget):
             "Costs",
             "Aeroacoustics",
             "Stability",
+            "Aerostructures",
         ]
 
         self.tree_frame_layout = QVBoxLayout()
@@ -81,6 +83,7 @@ class MissionAnalysisWidget(TabWidget):
             CostsWidget,
             AeroacousticsWidget,
             StabilityWidget,
+            AerostructuresWidget,
         ]
         self.widgets = []
 
@@ -100,6 +103,8 @@ class MissionAnalysisWidget(TabWidget):
         self.base_layout.setSpacing(3)
         self.setLayout(self.base_layout)
 
+        self.mark_loaded()
+
     # ============================================================
     #  Logic for enabling/disabling sub-analyses
     # ============================================================
@@ -115,15 +120,38 @@ class MissionAnalysisWidget(TabWidget):
         widget.setVisible(item.checkState(1) == Qt.CheckState.Checked)
 
     def load_from_values(self):
-        if not rcaide_io.analysis_data:
-            self.save_analyses()
+        """Show the analyses of the loaded aircraft: which are enabled, and their settings.
+
+        The form holds one set of settings, so it shows those of the first configuration. Saving writes only
+        what the user changed in the form, so the other configurations keep their own settings.
+        """
+        if not rcaide_io.rcaide_analyses:
             return
 
+        analyses = list(rcaide_io.rcaide_analyses.values())[0]
         for index, widget in enumerate(self.widgets):
-            assert isinstance(widget, AnalysisDataWidget)
-            widget.load_values(rcaide_io.analysis_data[index])
+            analysis = None
+            if widget.analysis_key in analyses:
+                analysis = analyses[widget.analysis_key]
+            if analysis is not None:
+                widget.load_analysis(analysis)
 
-        self.save_analyses()
+            # the first six analyses are always enabled; the others follow the loaded aircraft
+            item = self.tree_widget.topLevelItem(index)
+            if item.flags() & Qt.ItemFlag.ItemIsUserCheckable:
+                if analysis is not None:
+                    item.setCheckState(1, Qt.CheckState.Checked)
+                else:
+                    item.setCheckState(1, Qt.CheckState.Unchecked)
+
+        self.mark_loaded()
+
+    def mark_loaded(self):
+        """Remember which analyses are enabled and their settings, as the state the next save compares against."""
+        self.loaded_check_states = []
+        for index, widget in enumerate(self.widgets):
+            self.loaded_check_states.append(self.get_check_state(index))
+            widget.mark_loaded()
 
     def get_check_state(self, index) -> bool:
         top_level_item = self.tree_widget.topLevelItem(index)
@@ -131,13 +159,13 @@ class MissionAnalysisWidget(TabWidget):
         return top_level_item.checkState(1) == Qt.CheckState.Checked
 
     def save_analyses(self):
-        if (not getattr(values, "config_data", None) and
-                not getattr(values, "rcaide_configs", None)):
+        if (not getattr(rcaide_io, "config_data", None) and
+                not getattr(rcaide_io, "rcaide_configs", None)):
             raise RuntimeError(
                 "No aircraft configuration data found. "
                 "Create a configuration in the Aircraft Configs tab."
             )
-        if (not getattr(values, "rcaide_configs", None) or
+        if (not getattr(rcaide_io, "rcaide_configs", None) or
                 not rcaide_io.rcaide_configs):
             from tabs.configurations.configurations import build_rcaide_configs_from_geometry
             try:
@@ -147,20 +175,58 @@ class MissionAnalysisWidget(TabWidget):
                     "No RCAIDE configurations found. "
                     "Save a configuration in the Aircraft Configs tab."
                 ) from exc
-        rcaide_io.analysis_data = []
-        rcaide_io.rcaide_analyses = {}
 
-        # Build and save one RCAIDE analysis container per aircraft configuration.   
+        loaded_analyses = rcaide_io.rcaide_analyses
+        saved_analyses  = {}
+        form_keys       = [widget.analysis_key for widget in self.widgets]
+
+        # Build one RCAIDE analysis container per aircraft configuration.
         for tag, config in rcaide_io.rcaide_configs.items():
 
             analyses = RCAIDE.Framework.Analyses.Vehicle()
-            analyses.vehicle = config  
-            
+            analyses.vehicle = config
+
+            # analyses of this configuration before the save, if it had any
+            loaded = None
+            if loaded_analyses and tag in loaded_analyses:
+                loaded = loaded_analyses[tag]
+
+            # analyses the form has no panel for (emissions) are kept as loaded
+            if loaded is not None:
+                for key in list(analyses.keys()):
+                    if key != 'vehicle' and key not in form_keys and loaded[key] is not None:
+                        loaded[key].vehicle = config
+                        analyses[key] = loaded[key]
+
             for index, widget in enumerate(self.widgets):
                 assert isinstance(widget, AnalysisDataWidget)
+                enabled         = self.get_check_state(index)
+                enabled_changed = enabled != self.loaded_check_states[index]
 
-                if self.get_check_state(index):
-                    analyses.append(widget.create_analysis(config)) 
+                existing = None
+                if loaded is not None and widget.analysis_key in loaded:
+                    existing = loaded[widget.analysis_key]
 
-            rcaide_io.rcaide_analyses[tag] = analyses
-            rcaide_io.analysis_data.append(analyses)
+                if existing is None:
+                    # a new analysis, unless this configuration had none and the user did not just enable it
+                    if enabled and (loaded is None or enabled_changed):
+                        analysis = widget.create_analysis(config)
+                        if analysis is not None:
+                            analyses.append(analysis)
+                elif enabled_changed and not enabled:
+                    # the user disabled this analysis
+                    pass
+                elif widget.selection() != widget.loaded_selection:
+                    # the user chose another analysis class
+                    analyses.append(widget.create_analysis(config))
+                else:
+                    # keep the loaded analysis, with the settings the user changed
+                    widget.write_changes(existing)
+                    existing.vehicle = config
+                    analyses[widget.analysis_key] = existing
+
+            saved_analyses[tag] = analyses
+
+        rcaide_io.rcaide_analyses = saved_analyses
+        rcaide_io.analysis_data   = build_analysis_data(saved_analyses)
+        self.mark_loaded()

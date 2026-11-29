@@ -16,7 +16,8 @@ from PyQt6.QtWidgets import QWidget, QVBoxLayout, QScrollArea, QComboBox
 # Aerodynamics Widget
 # ------------------------------------------------------------------------------
 class AerodynamicsWidget(AnalysisDataWidget):
-    title = "Aerodynamics"
+    title        = "Aerodynamics"
+    analysis_key = "aerodynamics"
 
     _ANALYSES = ["Vortex Lattice Method"]
 
@@ -95,9 +96,8 @@ class AerodynamicsWidget(AnalysisDataWidget):
                 set_data(aerodynamics.settings, rcaide_attr, values[label][0])
         return aerodynamics
 
-    def get_values(self):
-        return self.data_entry_widget.get_values()
+    def settings_fields(self):
+        return self._SETTINGS_FIELDS[self.analysis_selector.currentIndex()]
 
-    def load_values(self, values):
-        super().load_values(values)
-        self.data_entry_widget.load_data(values)
+    def selection(self):
+        return self.analysis_selector.currentIndex()

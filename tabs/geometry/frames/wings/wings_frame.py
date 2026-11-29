@@ -16,13 +16,34 @@ from PyQt6.QtWidgets import QWidget, QPushButton, QLineEdit, QSizePolicy, QVBoxL
 # RCAIDE GUI imports 
 from tabs.geometry.frames import GeometryFrame
 from tabs.geometry.widgets import WingCSWidget, WingSectionWidget, CabinWidget
-from utilities import show_popup, create_line_bar, Units, create_scroll_area, set_data, clear_layout
+from utilities import show_popup, create_line_bar, Units, create_scroll_area, set_data, get_path_value, clear_layout
 from common_widgets import DataEntryWidget
 
 # ---------------------------------------------------------------------------------------------------------------------- 
 #  Wing Frame 
 # ----------------------------------------------------------------------------------------------------------------------
 class WingsFrame(GeometryFrame):
+
+    # wing box structure used by the aerostructural analysis
+    structural_units_labels = [
+        ("Front Spar Web Thickness", Units.Length, "structural.front_spar.t_web"),
+        ("Rear Spar Web Thickness", Units.Length, "structural.rear_spar.t_web"),
+        ("Front Spar Cap Width", Units.Length, "structural.front_spar.w_cap"),
+        ("Rear Spar Cap Width", Units.Length, "structural.rear_spar.w_cap"),
+        ("Front Spar Cap Thickness", Units.Length, "structural.front_spar.t_cap"),
+        ("Rear Spar Cap Thickness", Units.Length, "structural.rear_spar.t_cap"),
+        ("Top Skin Thickness", Units.Length, "structural.top_skin_thickness"),
+        ("Bottom Skin Thickness", Units.Length, "structural.bottom_skin_thickness"),
+        ("Stringer Smeared Thickness", Units.Length, "structural.stringer_smeared_thickness"),
+        ("Rib Spacing", Units.Length, "structural.rib_spacing"),
+        ("Rib Thickness", Units.Length, "structural.rib_thickness"),
+    ]
+
+    # materials that carry the stiffness and strength properties the beam model reads
+    structural_materials = ["Aluminum 7075 Alloy", "Aluminum 2024 Alloy", "Aluminum 2219 Alloy", "Aluminum 6061 Alloy",
+                            "Carbon Fiber Reinforced Polymer"]
+    spar_types = ["Rectangular", "I Beam", "C Channel"]
+
     def __init__(self):
         """Create a frame for entering wing data."""
         super(WingsFrame, self).__init__()
@@ -86,6 +107,8 @@ class WingsFrame(GeometryFrame):
         self.main_layout.addWidget(self.data_entry_widget)
         self.main_layout.addWidget(create_line_bar())
 
+        self.add_structure_layout()
+
         # Add the sections layout to the main layout
         self.wing_sections_layout = QVBoxLayout()
         self.main_layout.addLayout(self.wing_sections_layout)
@@ -142,6 +165,80 @@ class WingsFrame(GeometryFrame):
 
         assert self.main_layout is not None
         self.main_layout.addLayout(wing_type_layout)        
+
+    def add_structure_layout(self):
+        """Add the wing box structure inputs: material, spar types and thicknesses."""
+        assert self.main_layout is not None
+        self.main_layout.addWidget(QLabel("<b>Wing Box Structure</b>"))
+
+        self.material_combo = QComboBox()
+        self.material_combo.addItems(self.structural_materials)
+        self.front_spar_type_combo = QComboBox()
+        self.front_spar_type_combo.addItems(self.spar_types)
+        self.rear_spar_type_combo = QComboBox()
+        self.rear_spar_type_combo.addItems(self.spar_types)
+
+        combo_layout = QHBoxLayout()
+        combo_layout.addWidget(QLabel("Material: "))
+        combo_layout.addWidget(self.material_combo)
+        combo_layout.addWidget(QLabel("Front Spar Type: "))
+        combo_layout.addWidget(self.front_spar_type_combo)
+        combo_layout.addWidget(QLabel("Rear Spar Type: "))
+        combo_layout.addWidget(self.rear_spar_type_combo)
+        combo_layout.addStretch()
+        self.main_layout.addLayout(combo_layout)
+
+        self.structural_entry_widget = DataEntryWidget(self.structural_units_labels)
+        self.main_layout.addWidget(self.structural_entry_widget)
+        self.main_layout.addWidget(create_line_bar())
+
+        self.load_default_structure()
+
+        self.wire_auto_save(self.structural_entry_widget)
+        self.material_combo.currentIndexChanged.connect(self._on_auto_save)
+        self.front_spar_type_combo.currentIndexChanged.connect(self._on_auto_save)
+        self.rear_spar_type_combo.currentIndexChanged.connect(self._on_auto_save)
+
+    def load_default_structure(self):
+        """Fill the wing box structure inputs with the values of a new RCAIDE wing."""
+        self.load_structure(self.structure_to_ui(RCAIDE.Library.Components.Wings.Wing().structural))
+
+    def load_structure(self, data):
+        """Load the wing box structure inputs. Saving is held off while the three selectors are set."""
+        self.structural_entry_widget.load_data(data)
+        for combo, key in [(self.material_combo, "Structural Material"),
+                           (self.front_spar_type_combo, "Front Spar Type"),
+                           (self.rear_spar_type_combo, "Rear Spar Type")]:
+            if key not in data:
+                continue
+            combo.blockSignals(True)
+            # a material or spar type outside the list is kept as its own entry
+            if combo.findText(data[key]) < 0:
+                combo.addItem(data[key])
+            combo.setCurrentText(data[key])
+            combo.blockSignals(False)
+
+    @classmethod
+    def structure_to_ui(cls, structural):
+        """Wing box structure inputs of the form, read from a wing's structural data or its saved dictionary."""
+        data = {}
+        for user_label, units, rcaide_label in cls.structural_units_labels:
+            value = get_path_value({"structural": structural}, rcaide_label)
+            if value is not None:
+                data[user_label] = [value, 0]
+
+        # the material is a saved dictionary with its class name, or the RCAIDE material itself
+        material = structural.get("material")
+        if material is not None and "__type__" in material:
+            data["Structural Material"] = material["__type__"].rsplit(".", 1)[-1].replace("_", " ")
+        elif material is not None and type(material).__module__.startswith("RCAIDE"):
+            data["Structural Material"] = type(material).__name__.replace("_", " ")
+
+        for key, spar in [("Front Spar Type", "front_spar"), ("Rear Spar Type", "rear_spar")]:
+            spar_type = get_path_value(structural, spar + ".type")
+            if spar_type is not None:
+                data[key] = spar_type.replace("_", " ")
+        return data
 
     # noinspection PyUnresolvedReferences
     def add_buttons_layout(self):
@@ -313,6 +410,7 @@ class WingsFrame(GeometryFrame):
         # # Clear the main data values
         # assert self.data_entry_widget is not None and self.name_line_edit is not None
         self.data_entry_widget.clear_values()
+        self.load_default_structure()
         self.name_line_edit.clear()
         clear_layout(self.wing_sections_layout)
         clear_layout(self.wing_cs_layout)
@@ -394,6 +492,16 @@ class WingsFrame(GeometryFrame):
         
         wing.aerodynamic_center = data["Aerodynamic Center"][0][0]
 
+        # assign wing box structure, leaving the RCAIDE value where a field is empty
+        structure = self.structural_entry_widget.get_values_si()
+        for user_label, units, rcaide_label in self.structural_units_labels:
+            if structure[user_label][0] is not None:
+                set_data(wing, rcaide_label, structure[user_label][0])
+        material_class                  = getattr(RCAIDE.Library.Attributes.Materials, self.material_combo.currentText().replace(" ", "_"))
+        wing.structural.material        = material_class()
+        wing.structural.front_spar.type = self.front_spar_type_combo.currentText().replace(" ", "_")
+        wing.structural.rear_spar.type  = self.rear_spar_type_combo.currentText().replace(" ", "_")
+
         for i in range(self.wing_sections_layout.count()):
             item = self.wing_sections_layout.itemAt(i)
             if item is None:
@@ -423,6 +531,10 @@ class WingsFrame(GeometryFrame):
         data = self.data_entry_widget.get_values()
         data["name"] = self.name_line_edit.text()
         data["wing_type"] = self.wing_type_combo.currentText()
+        data.update(self.structural_entry_widget.get_values())
+        data["Structural Material"] = self.material_combo.currentText()
+        data["Front Spar Type"]     = self.front_spar_type_combo.currentText()
+        data["Rear Spar Type"]      = self.rear_spar_type_combo.currentText()
         wing = self.create_rcaide_structure()
 
         data["sections"] = []
@@ -477,7 +589,11 @@ class WingsFrame(GeometryFrame):
         """
         assert self.data_entry_widget is not None and self.name_line_edit is not None
         self.data_entry_widget.load_data(data)
-        
+
+        # start from a new wing's structure so nothing is carried over from the last wing shown
+        self.load_default_structure()
+        self.load_structure(data)
+
         if "wing_type" in data:
             self.wing_type_combo.setCurrentText(data["wing_type"])
         else:

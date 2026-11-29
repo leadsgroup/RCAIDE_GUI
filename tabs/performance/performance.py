@@ -5,6 +5,7 @@
 # ──────────────────────────────────────────────────────────────────────────────
 #  Imports
 # ──────────────────────────────────────────────────────────────────────────────
+import RCAIDE
 import rcaide_io
 from tabs import TabWidget
 from .analysis_registry import ANALYSIS_REGISTRY
@@ -279,6 +280,10 @@ class MultiDisciplinaryWidget(TabWidget):
             "Sweeps angle of attack at a fixed Mach number and altitude to compute lift (CL), "
             "drag (CD), and pitching moment (CM) coefficients across the specified range."
         ),
+        "Wing Structural Analysis": (
+            "Solves the wing box as a beam under the aerodynamic, structural, fuel and component loads of one "
+            "flight condition, and reports the spanwise deflection, streamwise twist, stress and margin of safety."
+        ),
         "Load & Trim Diagram": (
             "Traces the aircraft center-of-gravity (CG) position as passengers, cargo, and fuel "
             "are loaded, verifying that the CG stays within the forward and aft limits up to MTOW."
@@ -354,6 +359,11 @@ class MultiDisciplinaryWidget(TabWidget):
             mass = getattr(mp, "landing", 0.0)
             if mass:
                 self._param_widgets["Landing Weight (kg)"].setValue(mass)
+        if "Wing Tag" in self._param_widgets:
+            for wing in vehicle.wings:
+                if isinstance(wing, RCAIDE.Library.Components.Wings.Main_Wing):
+                    self._param_widgets["Wing Tag"].setText(wing.tag)
+                    break
 
     def _collect_params(self):
         params = {}

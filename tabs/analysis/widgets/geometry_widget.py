@@ -14,7 +14,8 @@ from common_widgets import DataEntryWidget
 # Geometry Widget
 # ------------------------------------------------------------------------------
 class GeometryWidget(AnalysisDataWidget):
-    title = "Geometry"
+    title        = "Geometry"
+    analysis_key = "geometry"
 
     _SETTINGS_FIELDS = [
         ("Overwrite Reference",      Units.Boolean, "overwrite_reference"),
@@ -52,9 +53,5 @@ class GeometryWidget(AnalysisDataWidget):
                 set_data(geometry.settings, rcaide_attr, values[label][0])
         return geometry
 
-    def get_values(self):
-        return self.data_entry_widget.get_values()
-
-    def load_values(self, values):
-        super().load_values(values)
-        self.data_entry_widget.load_data(values)
+    def settings_fields(self):
+        return self._SETTINGS_FIELDS

@@ -14,7 +14,8 @@ from common_widgets import DataEntryWidget
 # Stability Widget
 # ------------------------------------------------------------------------------
 class StabilityWidget(AnalysisDataWidget):
-    title = "Stability"
+    title        = "Stability"
+    analysis_key = "stability"
 
     # Curated VLM settings: (display label, units, RCAIDE settings attribute)
     _SETTINGS_FIELDS = [
@@ -58,9 +59,5 @@ class StabilityWidget(AnalysisDataWidget):
                 set_data(stability.settings, rcaide_attr, values[label][0])
         return stability
 
-    def get_values(self):
-        return self.data_entry_widget.get_values()
-
-    def load_values(self, values):
-        super().load_values(values)
-        self.data_entry_widget.load_data(values)
+    def settings_fields(self):
+        return self._SETTINGS_FIELDS

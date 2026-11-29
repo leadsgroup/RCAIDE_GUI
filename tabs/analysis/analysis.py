@@ -54,7 +54,7 @@ class AnalysisWidget(TabWidget):
     def save_analyses_to_values(self):
         # Build the RCAIDE analyses from the current UI state and store them in `values`.
         self.analysis_content.save_analyses()
-        saved_configs = list(getattr(values, "rcaide_analyses", {}).keys())
+        saved_configs = list(getattr(rcaide_io, "rcaide_analyses", {}).keys())
         # Show a short in-app confirmation so the user does not have to rely on terminal output.
         self.save_notice.setText(
             f"Analyses saved successfully for {len(saved_configs)} configuration(s)."
@@ -67,7 +67,7 @@ class AnalysisWidget(TabWidget):
         print(f"Configs: {len(saved_configs)}")
         print(f"Names: {', '.join(saved_configs) if saved_configs else 'None'}")
 
-        for config_name, analysis in getattr(values, "rcaide_analyses", {}).items():
+        for config_name, analysis in getattr(rcaide_io, "rcaide_analyses", {}).items():
             try:
                 entries = list(analysis)
             except TypeError:
@@ -82,8 +82,7 @@ class AnalysisWidget(TabWidget):
             print(f"  Tags: {', '.join(entry_labels) if entry_labels else 'None'}")
 
     def load_from_values(self):
-        if hasattr(self.analysis_content, "load_values"):
-            self.analysis_content.load_values()
+        self.analysis_content.load_from_values()
 
     def get_data(self):
         return self.analysis_content.get_data()

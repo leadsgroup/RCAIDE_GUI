@@ -16,7 +16,8 @@ from PyQt6.QtWidgets import QVBoxLayout, QHBoxLayout, QLabel, QComboBox
 # Weights Widget
 # ------------------------------------------------------------------------------
 class WeightsWidget(AnalysisDataWidget):
-    title = "Weights"
+    title        = "Weights"
+    analysis_key = "weights"
 
     _CLASS_MAP = {
         "Conventional Transport":        RCAIDE.Framework.Analyses.Weights.Conventional_Transport,
@@ -79,14 +80,13 @@ class WeightsWidget(AnalysisDataWidget):
                 set_data(weights.settings, rcaide_attr, values[label][0])
         return weights
 
-    def get_values(self):
-        data = self.data_entry_widget.get_values()
-        data["weight_method"] = self.weight_selection.currentText()
-        return data
+    def settings_fields(self):
+        return self._SETTINGS_FIELDS
 
-    def load_values(self, values):
-        super().load_values(values)
-        method = values.get("weight_method", "Conventional Transport")
-        if method in self._CLASS_MAP:
-            self.weight_selection.setCurrentText(method)
-        self.data_entry_widget.load_data(values)
+    def selection(self):
+        return self.weight_selection.currentText()
+
+    def select_analysis(self, analysis):
+        for method, weights_class in self._CLASS_MAP.items():
+            if type(analysis) is weights_class:
+                self.weight_selection.setCurrentText(method)

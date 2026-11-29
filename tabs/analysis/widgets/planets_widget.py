@@ -19,6 +19,8 @@ from PyQt6.QtWidgets import QWidget, QLabel, QVBoxLayout, QHBoxLayout, QScrollAr
 # Planets Widget
 # ------------------------------------------------------------------------------
 class PlanetsWidget(AnalysisDataWidget):
+    analysis_key = "planet"
+
     def __init__(self):
         super(PlanetsWidget, self).__init__()
         self.main_layout = QVBoxLayout()

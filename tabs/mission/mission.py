@@ -531,7 +531,7 @@ class MissionSummaryTable(QTableWidget):
                     if cfg_idx >= 0:
                         config_name = seg.config_selector.itemText(cfg_idx).strip()
                     if not config_name:
-                        cfgs = getattr(values, "rcaide_configs", None)
+                        cfgs = getattr(rcaide_io, "rcaide_configs", None)
                         if isinstance(cfgs, dict) and cfg_idx >= 0:
                             keys = list(cfgs.keys())
                             if cfg_idx < len(keys):
@@ -544,7 +544,7 @@ class MissionSummaryTable(QTableWidget):
                         seg.nested_dropdown.currentText() if hasattr(seg, "nested_dropdown") else "",
                         name,
                     )
-                    cfgs = getattr(values, "rcaide_configs", None)
+                    cfgs = getattr(rcaide_io, "rcaide_configs", None)
                     if isinstance(cfgs, dict):
                         for key in cfgs.keys():
                             if self._norm(key) == self._norm(cfg_key):

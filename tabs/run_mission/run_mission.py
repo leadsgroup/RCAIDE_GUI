@@ -78,6 +78,7 @@ class SolveWidget(TabWidget):
         "Plot Flight Forces and Moments": "_render_flight_forces_moments_pg",
         "Plot Longitudinal Stability": "_render_longitudinal_stability_pg",
         "Plot Lateral Stability": "_render_lateral_stability_pg",
+        "Plot Wing Deflection": "_render_wing_deflection_pg",
     }
     # Aliases for options that intentionally reuse an existing renderer.
     _PLOT_OPTION_ALIASES = {
@@ -799,6 +800,20 @@ class SolveWidget(TabWidget):
             ("Lateral: Rudder", "delta_r (deg)", lambda s: s.conditions.control_surfaces.rudder.deflection[:, 0] / U.deg, False),
         ])
 
+    def _render_wing_deflection_pg(self, results, plot_parameters):
+        # Plot the tip deflection of each wing the aerostructural analysis solved.
+        wing_tags = list(results.segments[0].conditions.aerostructures.keys())
+        if not wing_tags:
+            raise RuntimeError("no aerostructural results; enable Aerostructures in the Analyses tab")
+        for wing_tag in wing_tags:
+            # the beam model measures span along y, so a vertical wing has no valid result
+            if rcaide_io.vehicle.wings[wing_tag].vertical:
+                continue
+            widget = self._new_plot_widget(wing_tag.replace("_", " ").title() + ": Tip Deflection", "Deflection (m)", show_legend=True)
+            for segment, time, pen, brush, symbol, tag in self._iter_segments_with_style(results, plot_parameters):
+                tip_deflection = segment.conditions.aerostructures[wing_tag].deflection[:, -1, 2]
+                widget.plot(time, tip_deflection, pen=pen, symbol=symbol, symbolBrush=brush, symbolSize=plot_parameters.marker_size, name=tag)
+
     def _remove_empty_dynamic_plots(self, start_index=0):
         # Remove new dynamic plots that ended up with no curves.
         kept = []
@@ -856,6 +871,9 @@ class SolveWidget(TabWidget):
             "Plot Flight Forces and Moments",
             "Plot Longitudinal Stability",
             "Plot Lateral Stability",
+        ],
+        "Aerostructures": [
+            "Plot Wing Deflection",
         ],
     }
 

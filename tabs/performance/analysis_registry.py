@@ -129,6 +129,38 @@ def run_load_trim(params, config_tag):
     )
 
 
+def run_aerostructures(params, config_tag):
+    from RCAIDE.Library.Methods.Performance import aircraft_aerostructural_analysis
+    analyses = rcaide_io.rcaide_analyses[config_tag]
+    if analyses.aerostructures is None:
+        raise ValueError(
+            "The wing structural analysis requires an Aerostructures analysis.\n"
+            "Enable 'Aerostructures' in the Analyses Setup tab and re-save analyses."
+        )
+
+    wing_tag = params["Wing Tag"]
+    wings    = analyses.vehicle.wings
+    if wing_tag not in wings:
+        raise ValueError(f"No wing named '{wing_tag}'. The wings of this aircraft are: {', '.join(wings.keys())}.")
+    if wings[wing_tag].vertical:
+        raise ValueError("The beam model measures span along y, so it does not apply to a vertical wing.")
+
+    # one flight condition
+    alpha   = np.array([[params["Angle of Attack (deg)"] * Units.degrees]])
+    mach    = np.ones_like(alpha) * params["Mach Number"]
+    results = aircraft_aerostructural_analysis(
+        analyses=analyses,
+        angle_of_attacks=alpha,
+        mach_numbers=mach,
+        altitude=params["Altitude (m)"],
+    )
+
+    wing_results                  = results[wing_tag]
+    wing_results.tag              = wing_tag
+    wing_results.lift_coefficient = results.lift_coefficient
+    return wing_results
+
+
 # ──────────────────────────────────────────────────────────────────────────────
 #  Formatter functions  →  list of (label, value_str, unit_str)
 # ──────────────────────────────────────────────────────────────────────────────
@@ -192,6 +224,17 @@ def format_load_trim(result):
     if hasattr(result, "MLW"):
         rows.append(("MLW", f"{result.MLW:.0f}", "kg"))
     return rows
+
+
+def format_aerostructures(result):
+    return [
+        ("Aircraft CL", f"{result.lift_coefficient[0, 0]:.4f}", ""),
+        ("Tip Deflection", f"{result.deflection[0, -1, 2]:.4f}", "m"),
+        ("Tip Streamwise Twist", f"{result.rotation[0, -1, 1] / Units.degrees:.3f}", "deg"),
+        ("Max Normal Stress", f"{result.normal_stress[0].max() / 1e6:.1f}", "MPa"),
+        ("Max Shear Stress", f"{result.shear_stress[0].max() / 1e6:.1f}", "MPa"),
+        ("Min Margin of Safety", f"{result.margin_of_safety[0].min():.2f}", ""),
+    ]
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -290,6 +333,34 @@ def plot_aero_polars(result, new_plot_widget, new_mpl_widget=None):
 
     w4 = new_plot_widget("Moment Coefficient vs AoA", "CM", "Angle of Attack (deg)")
     w4.plot(alpha_deg, cm, pen=pen, name="CM")
+    return [w1, w2, w3, w4]
+
+
+def plot_aerostructures(result, new_plot_widget, new_mpl_widget=None):
+    import pyqtgraph as pg
+
+    pen  = pg.mkPen(color=(255, 255, 255), width=2)
+    name = result.tag.replace("_", " ")
+
+    # spanwise location of the beam nodes and of the element midpoints
+    y_nodes = np.asarray(result.structural_node_data.Y_nodes).flatten()
+    y_elems = np.asarray(result.structural_node_data.Y_elems).flatten()
+
+    w1 = new_plot_widget("Vertical Deflection", "Deflection (m)", "Spanwise Location (m)")
+    w1.plot(y_nodes, result.deflection[0, :, 2], pen=pen, name=name)
+
+    # rotation about y, the change in the incidence the airflow sees
+    w2 = new_plot_widget("Streamwise Twist", "Twist (deg)", "Spanwise Location (m)")
+    w2.plot(y_nodes, result.rotation[0, :, 1] / Units.degrees, pen=pen, name=name)
+
+    w3 = new_plot_widget("Wing Box Stress", "Stress (MPa)", "Spanwise Location (m)")
+    w3.plot(y_elems, result.normal_stress[0] / 1e6, pen=pen, name="Normal")
+    w3.plot(y_elems, result.shear_stress[0] / 1e6, pen=pg.mkPen(color=(19, 169, 200), width=2), name="Torsional Shear")
+
+    # margin of safety = yield strength / stress - 1, so stress / yield strength = 1 / (margin of safety + 1)
+    w4 = new_plot_widget("Stress to Yield Strength Ratio", "Stress / Yield Strength", "Spanwise Location (m)")
+    w4.plot(y_elems, 1.0 / (result.margin_of_safety[0] + 1.0), pen=pen, name=name)
+    w4.plot([y_elems[0], y_elems[-1]], [1.0, 1.0], pen=pg.mkPen(color=(178, 34, 34), width=1.5, style=pg.QtCore.Qt.PenStyle.DashLine), name="Yield")
     return [w1, w2, w3, w4]
 
 
@@ -554,6 +625,19 @@ ANALYSIS_REGISTRY = {
         "runner": run_aero_polars,
         "plotter": plot_aero_polars,
         "formatter": format_aero_polars,
+    },
+    "Wing Structural Analysis": {
+        "parameters": [
+            ("Wing Tag", "text", "main_wing"),
+            ("Angle of Attack (deg)", "float", 2.0),
+            ("Mach Number", "float", 0.78),
+            ("Altitude (m)", "float", 10000.0),
+        ],
+        "requires_mission": False,
+        "requires_analyses": True,
+        "runner": run_aerostructures,
+        "plotter": plot_aerostructures,
+        "formatter": format_aerostructures,
     },
     "Load & Trim Diagram": {
         "parameters": [
