@@ -15423,6 +15423,22 @@
               "rear_spar_percent_chord": [
                 0.6,
                 0
+              ],
+              "top_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "bottom_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "rib_spacing": [
+                0.6,
+                0
+              ],
+              "rib_thickness": [
+                0.004,
+                0
               ]
             },
             "airfoil": {
@@ -15765,6 +15781,22 @@
               ],
               "rear_spar_percent_chord": [
                 0.6,
+                0
+              ],
+              "top_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "bottom_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "rib_spacing": [
+                0.6,
+                0
+              ],
+              "rib_thickness": [
+                0.004,
                 0
               ]
             },
@@ -16109,6 +16141,22 @@
               "rear_spar_percent_chord": [
                 0.6,
                 0
+              ],
+              "top_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "bottom_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "rib_spacing": [
+                0.6,
+                0
+              ],
+              "rib_thickness": [
+                0.004,
+                0
               ]
             },
             "airfoil": {
@@ -16451,6 +16499,22 @@
               ],
               "rear_spar_percent_chord": [
                 0.6,
+                0
+              ],
+              "top_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "bottom_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "rib_spacing": [
+                0.6,
+                0
+              ],
+              "rib_thickness": [
+                0.004,
                 0
               ]
             },
@@ -17216,7 +17280,119 @@
             0.6,
             0
           ],
-          "stringer_percent_chords": []
+          "material": {
+            "__type__": "RCAIDE.Library.Attributes.Materials.Aluminum_7075_Alloy.Aluminum_7075_Alloy",
+            "ultimate_tensile_strength": [
+              572000000.0,
+              0
+            ],
+            "ultimate_shear_strength": [
+              331000000.0,
+              0
+            ],
+            "ultimate_bearing_strength": [
+              1020000000.0,
+              0
+            ],
+            "yield_tensile_strength": [
+              503000000.0,
+              0
+            ],
+            "yield_shear_strength": [
+              290000000.0,
+              0
+            ],
+            "yield_bearing_strength": [
+              807000000.0,
+              0
+            ],
+            "minimum_gage_thickness": [
+              0.0015,
+              0
+            ],
+            "density": [
+              2810.0,
+              0
+            ],
+            "thermal_conductivity": [
+              130.0,
+              0
+            ],
+            "specific_heat_capacity": [
+              960,
+              0
+            ],
+            "youngs_modulus": [
+              71700000000.0,
+              0
+            ],
+            "poissons_ratio": [
+              0.33,
+              0
+            ],
+            "shear_modulus": [
+              26954887218.045113,
+              0
+            ],
+            "minimum_width": [
+              0.0254,
+              0
+            ]
+          },
+          "front_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "type": "Rectangular",
+            "t_web": [
+              0.0065,
+              0
+            ],
+            "w_cap": [
+              0.0,
+              0
+            ],
+            "t_cap": [
+              0.0,
+              0
+            ]
+          },
+          "rear_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "type": "Rectangular",
+            "t_web": [
+              0.0065,
+              0
+            ],
+            "w_cap": [
+              0.0,
+              0
+            ],
+            "t_cap": [
+              0.0,
+              0
+            ]
+          },
+          "stringer_percent_chords": [],
+          "top_skin_thickness": [
+            0.0065,
+            0
+          ],
+          "bottom_skin_thickness": [
+            0.0065,
+            0
+          ],
+          "stringer_smeared_thickness": [
+            0.00376,
+            0
+          ],
+          "rib_spacing": [
+            0.6,
+            0
+          ],
+          "rib_thickness": [
+            0.004,
+            0
+          ],
+          "spar_cutouts": []
         }
       },
       "horizontal_stabilizer": {
@@ -17670,6 +17846,22 @@
               "rear_spar_percent_chord": [
                 0.6,
                 0
+              ],
+              "top_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "bottom_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "rib_spacing": [
+                0.6,
+                0
+              ],
+              "rib_thickness": [
+                0.004,
+                0
               ]
             },
             "airfoil": [
@@ -17875,6 +18067,22 @@
               "rear_spar_percent_chord": [
                 0.6,
                 0
+              ],
+              "top_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "bottom_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "rib_spacing": [
+                0.6,
+                0
+              ],
+              "rib_thickness": [
+                0.004,
+                0
               ]
             },
             "airfoil": [
@@ -18050,7 +18258,119 @@
             0.6,
             0
           ],
-          "stringer_percent_chords": []
+          "material": {
+            "__type__": "RCAIDE.Library.Attributes.Materials.Aluminum_7075_Alloy.Aluminum_7075_Alloy",
+            "ultimate_tensile_strength": [
+              572000000.0,
+              0
+            ],
+            "ultimate_shear_strength": [
+              331000000.0,
+              0
+            ],
+            "ultimate_bearing_strength": [
+              1020000000.0,
+              0
+            ],
+            "yield_tensile_strength": [
+              503000000.0,
+              0
+            ],
+            "yield_shear_strength": [
+              290000000.0,
+              0
+            ],
+            "yield_bearing_strength": [
+              807000000.0,
+              0
+            ],
+            "minimum_gage_thickness": [
+              0.0015,
+              0
+            ],
+            "density": [
+              2810.0,
+              0
+            ],
+            "thermal_conductivity": [
+              130.0,
+              0
+            ],
+            "specific_heat_capacity": [
+              960,
+              0
+            ],
+            "youngs_modulus": [
+              71700000000.0,
+              0
+            ],
+            "poissons_ratio": [
+              0.33,
+              0
+            ],
+            "shear_modulus": [
+              26954887218.045113,
+              0
+            ],
+            "minimum_width": [
+              0.0254,
+              0
+            ]
+          },
+          "front_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "type": "Rectangular",
+            "t_web": [
+              0.0065,
+              0
+            ],
+            "w_cap": [
+              0.0,
+              0
+            ],
+            "t_cap": [
+              0.0,
+              0
+            ]
+          },
+          "rear_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "type": "Rectangular",
+            "t_web": [
+              0.0065,
+              0
+            ],
+            "w_cap": [
+              0.0,
+              0
+            ],
+            "t_cap": [
+              0.0,
+              0
+            ]
+          },
+          "stringer_percent_chords": [],
+          "top_skin_thickness": [
+            0.0065,
+            0
+          ],
+          "bottom_skin_thickness": [
+            0.0065,
+            0
+          ],
+          "stringer_smeared_thickness": [
+            0.00376,
+            0
+          ],
+          "rib_spacing": [
+            0.6,
+            0
+          ],
+          "rib_thickness": [
+            0.004,
+            0
+          ],
+          "spar_cutouts": []
         }
       },
       "vertical_stabilizer": {
@@ -18504,6 +18824,22 @@
               "rear_spar_percent_chord": [
                 0.6,
                 0
+              ],
+              "top_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "bottom_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "rib_spacing": [
+                0.6,
+                0
+              ],
+              "rib_thickness": [
+                0.004,
+                0
               ]
             },
             "airfoil": [
@@ -18708,6 +19044,22 @@
               ],
               "rear_spar_percent_chord": [
                 0.6,
+                0
+              ],
+              "top_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "bottom_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "rib_spacing": [
+                0.6,
+                0
+              ],
+              "rib_thickness": [
+                0.004,
                 0
               ]
             },
@@ -18914,6 +19266,22 @@
               "rear_spar_percent_chord": [
                 0.6,
                 0
+              ],
+              "top_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "bottom_surface_skin_thickness": [
+                0.01026,
+                0
+              ],
+              "rib_spacing": [
+                0.6,
+                0
+              ],
+              "rib_thickness": [
+                0.004,
+                0
               ]
             },
             "airfoil": [
@@ -19089,7 +19457,119 @@
             0.6,
             0
           ],
-          "stringer_percent_chords": []
+          "material": {
+            "__type__": "RCAIDE.Library.Attributes.Materials.Aluminum_7075_Alloy.Aluminum_7075_Alloy",
+            "ultimate_tensile_strength": [
+              572000000.0,
+              0
+            ],
+            "ultimate_shear_strength": [
+              331000000.0,
+              0
+            ],
+            "ultimate_bearing_strength": [
+              1020000000.0,
+              0
+            ],
+            "yield_tensile_strength": [
+              503000000.0,
+              0
+            ],
+            "yield_shear_strength": [
+              290000000.0,
+              0
+            ],
+            "yield_bearing_strength": [
+              807000000.0,
+              0
+            ],
+            "minimum_gage_thickness": [
+              0.0015,
+              0
+            ],
+            "density": [
+              2810.0,
+              0
+            ],
+            "thermal_conductivity": [
+              130.0,
+              0
+            ],
+            "specific_heat_capacity": [
+              960,
+              0
+            ],
+            "youngs_modulus": [
+              71700000000.0,
+              0
+            ],
+            "poissons_ratio": [
+              0.33,
+              0
+            ],
+            "shear_modulus": [
+              26954887218.045113,
+              0
+            ],
+            "minimum_width": [
+              0.0254,
+              0
+            ]
+          },
+          "front_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "type": "Rectangular",
+            "t_web": [
+              0.0065,
+              0
+            ],
+            "w_cap": [
+              0.0,
+              0
+            ],
+            "t_cap": [
+              0.0,
+              0
+            ]
+          },
+          "rear_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "type": "Rectangular",
+            "t_web": [
+              0.0065,
+              0
+            ],
+            "w_cap": [
+              0.0,
+              0
+            ],
+            "t_cap": [
+              0.0,
+              0
+            ]
+          },
+          "stringer_percent_chords": [],
+          "top_skin_thickness": [
+            0.0065,
+            0
+          ],
+          "bottom_skin_thickness": [
+            0.0065,
+            0
+          ],
+          "stringer_smeared_thickness": [
+            0.00376,
+            0
+          ],
+          "rib_spacing": [
+            0.6,
+            0
+          ],
+          "rib_thickness": [
+            0.004,
+            0
+          ],
+          "spar_cutouts": []
         },
         "dynamic_pressure_ratio": [
           1.0,
@@ -19819,11 +20299,11 @@
         0
       ],
       "max_takeoff": [
-        79000.0,
+        79015.0,
         0
       ],
       "takeoff": [
-        79000.0,
+        79015.0,
         0
       ],
       "max_landing": [
@@ -19851,7 +20331,7 @@
         0
       ],
       "payload": [
-        10500.0,
+        16706.0,
         0
       ],
       "passenger": [
@@ -19863,11 +20343,11 @@
         0
       ],
       "max_fuel": [
-        26837.0,
+        20897.0,
         0
       ],
       "fuel": [
-        13418.5,
+        20897.0,
         0
       ],
       "computed_takeoff": [
@@ -20243,23 +20723,6 @@
       "tag": "idle",
       "diff": {
         "tag": "idle",
-        "landing_gears": {
-          "__type__": "RCAIDE.Library.Components.Component.Container",
-          "main_gear": {
-            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
-            "gear_extended": [
-              true,
-              0
-            ]
-          },
-          "nose_gear": {
-            "__type__": "RCAIDE.Library.Components.Landing_Gear.Nose_Landing_Gear.Nose_Landing_Gear",
-            "gear_extended": [
-              true,
-              0
-            ]
-          }
-        },
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -20367,6 +20830,23 @@
                 }
               }
             }
+          }
+        },
+        "landing_gears": {
+          "__type__": "RCAIDE.Library.Components.Component.Container",
+          "nose_gear": {
+            "__type__": "RCAIDE.Library.Components.Landing_Gear.Nose_Landing_Gear.Nose_Landing_Gear",
+            "gear_extended": [
+              true,
+              0
+            ]
+          },
+          "main_gear": {
+            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
+            "gear_extended": [
+              true,
+              0
+            ]
           }
         }
       }
@@ -20491,22 +20971,6 @@
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "descent",
       "diff": {
-        "wings": {
-          "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
-          "main_wing": {
-            "__type__": "RCAIDE.Library.Components.Wings.Main_Wing.Main_Wing",
-            "control_surfaces": {
-              "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
-              "spoiler": {
-                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Spoiler.Spoiler",
-                "deflection": [
-                  0.7853981633974483,
-                  0
-                ]
-              }
-            }
-          }
-        },
         "tag": "descent",
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
@@ -20616,6 +21080,22 @@
               }
             }
           }
+        },
+        "wings": {
+          "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
+          "main_wing": {
+            "__type__": "RCAIDE.Library.Components.Wings.Main_Wing.Main_Wing",
+            "control_surfaces": {
+              "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
+              "spoiler": {
+                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Spoiler.Spoiler",
+                "deflection": [
+                  0.7853981633974483,
+                  0
+                ]
+              }
+            }
+          }
         }
       }
     },
@@ -20623,47 +21103,7 @@
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "takeoff",
       "diff": {
-        "wings": {
-          "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
-          "main_wing": {
-            "__type__": "RCAIDE.Library.Components.Wings.Main_Wing.Main_Wing",
-            "control_surfaces": {
-              "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
-              "slat": {
-                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Slat.Slat",
-                "deflection": [
-                  0.5235987755982988,
-                  0
-                ]
-              },
-              "flap": {
-                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Flap.Flap",
-                "deflection": [
-                  0.3490658503988659,
-                  0
-                ]
-              }
-            }
-          }
-        },
         "tag": "takeoff",
-        "landing_gears": {
-          "__type__": "RCAIDE.Library.Components.Component.Container",
-          "main_gear": {
-            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
-            "gear_extended": [
-              true,
-              0
-            ]
-          },
-          "nose_gear": {
-            "__type__": "RCAIDE.Library.Components.Landing_Gear.Nose_Landing_Gear.Nose_Landing_Gear",
-            "gear_extended": [
-              true,
-              0
-            ]
-          }
-        },
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -20771,6 +21211,46 @@
                 }
               }
             }
+          }
+        },
+        "wings": {
+          "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
+          "main_wing": {
+            "__type__": "RCAIDE.Library.Components.Wings.Main_Wing.Main_Wing",
+            "control_surfaces": {
+              "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
+              "flap": {
+                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Flap.Flap",
+                "deflection": [
+                  0.3490658503988659,
+                  0
+                ]
+              },
+              "slat": {
+                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Slat.Slat",
+                "deflection": [
+                  0.5235987755982988,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        "landing_gears": {
+          "__type__": "RCAIDE.Library.Components.Component.Container",
+          "nose_gear": {
+            "__type__": "RCAIDE.Library.Components.Landing_Gear.Nose_Landing_Gear.Nose_Landing_Gear",
+            "gear_extended": [
+              true,
+              0
+            ]
+          },
+          "main_gear": {
+            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
+            "gear_extended": [
+              true,
+              0
+            ]
           }
         }
       }
@@ -20779,47 +21259,7 @@
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "cutback",
       "diff": {
-        "wings": {
-          "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
-          "main_wing": {
-            "__type__": "RCAIDE.Library.Components.Wings.Main_Wing.Main_Wing",
-            "control_surfaces": {
-              "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
-              "slat": {
-                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Slat.Slat",
-                "deflection": [
-                  0.3490658503988659,
-                  0
-                ]
-              },
-              "flap": {
-                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Flap.Flap",
-                "deflection": [
-                  0.3490658503988659,
-                  0
-                ]
-              }
-            }
-          }
-        },
         "tag": "cutback",
-        "landing_gears": {
-          "__type__": "RCAIDE.Library.Components.Component.Container",
-          "main_gear": {
-            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
-            "gear_extended": [
-              true,
-              0
-            ]
-          },
-          "nose_gear": {
-            "__type__": "RCAIDE.Library.Components.Landing_Gear.Nose_Landing_Gear.Nose_Landing_Gear",
-            "gear_extended": [
-              true,
-              0
-            ]
-          }
-        },
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -20928,6 +21368,46 @@
               }
             }
           }
+        },
+        "wings": {
+          "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
+          "main_wing": {
+            "__type__": "RCAIDE.Library.Components.Wings.Main_Wing.Main_Wing",
+            "control_surfaces": {
+              "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
+              "flap": {
+                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Flap.Flap",
+                "deflection": [
+                  0.3490658503988659,
+                  0
+                ]
+              },
+              "slat": {
+                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Slat.Slat",
+                "deflection": [
+                  0.3490658503988659,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        "landing_gears": {
+          "__type__": "RCAIDE.Library.Components.Component.Container",
+          "nose_gear": {
+            "__type__": "RCAIDE.Library.Components.Landing_Gear.Nose_Landing_Gear.Nose_Landing_Gear",
+            "gear_extended": [
+              true,
+              0
+            ]
+          },
+          "main_gear": {
+            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
+            "gear_extended": [
+              true,
+              0
+            ]
+          }
         }
       }
     },
@@ -20935,6 +21415,116 @@
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "landing",
       "diff": {
+        "tag": "landing",
+        "networks": {
+          "__type__": "RCAIDE.Framework.Networks.Network.Container",
+          "fuel": {
+            "__type__": "RCAIDE.Framework.Networks.Fuel.Fuel",
+            "propulsors": {
+              "__type__": "RCAIDE.Framework.Networks.Network.Container",
+              "starboard_propulsor": {
+                "__type__": "RCAIDE.Library.Components.Powertrain.Propulsors.Turbofan.Turbofan",
+                "offdesign_matching": {
+                  "__type__": "RCAIDE.Framework.Core.Data.Data",
+                  "idle_fallback": {
+                    "__type__": "RCAIDE.Library.Methods.Powertrain.Propulsors.Turbofan.Turbofan_Surrogate.Turbofan_Surrogate",
+                    "_rc_models": {
+                      "__type__": "builtins.dict",
+                      "0": {
+                        "__type__": "RCAIDE.Library.Methods.Powertrain.Propulsors.Turbofan.Turbofan_Surrogate.RatingCodeInterpolator",
+                        "has_isa_variation": [
+                          false,
+                          0
+                        ],
+                        "use_throttle_axis": [
+                          true,
+                          0
+                        ],
+                        "_rbf": {
+                          "__type__": "builtins.dict",
+                          "FN": [
+                            null,
+                            0
+                          ],
+                          "FF": [
+                            null,
+                            0
+                          ]
+                        },
+                        "_col_min": [
+                          [
+                            0.0,
+                            0.0,
+                            0.4
+                          ],
+                          0
+                        ],
+                        "_col_range": [
+                          [
+                            40000.0,
+                            0.85,
+                            0.7300000000461272
+                          ],
+                          0
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              "port_propulsor": {
+                "__type__": "RCAIDE.Library.Components.Powertrain.Propulsors.Turbofan.Turbofan",
+                "offdesign_matching": {
+                  "__type__": "RCAIDE.Framework.Core.Data.Data",
+                  "idle_fallback": {
+                    "__type__": "RCAIDE.Library.Methods.Powertrain.Propulsors.Turbofan.Turbofan_Surrogate.Turbofan_Surrogate",
+                    "_rc_models": {
+                      "__type__": "builtins.dict",
+                      "0": {
+                        "__type__": "RCAIDE.Library.Methods.Powertrain.Propulsors.Turbofan.Turbofan_Surrogate.RatingCodeInterpolator",
+                        "has_isa_variation": [
+                          false,
+                          0
+                        ],
+                        "use_throttle_axis": [
+                          true,
+                          0
+                        ],
+                        "_rbf": {
+                          "__type__": "builtins.dict",
+                          "FN": [
+                            null,
+                            0
+                          ],
+                          "FF": [
+                            null,
+                            0
+                          ]
+                        },
+                        "_col_min": [
+                          [
+                            0.0,
+                            0.0,
+                            0.4
+                          ],
+                          0
+                        ],
+                        "_col_range": [
+                          [
+                            40000.0,
+                            0.85,
+                            0.7300000000461272
+                          ],
+                          0
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "flight_envelope": {
           "__type__": "RCAIDE.Framework.Core.Data.Data",
           "Vref_VS_ratio": [
@@ -20948,148 +21538,38 @@
             "__type__": "RCAIDE.Library.Components.Wings.Main_Wing.Main_Wing",
             "control_surfaces": {
               "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
-              "slat": {
-                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Slat.Slat",
-                "deflection": [
-                  0.4363323129985824,
-                  0
-                ]
-              },
               "flap": {
                 "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Flap.Flap",
                 "deflection": [
                   0.5235987755982988,
                   0
                 ]
+              },
+              "slat": {
+                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Slat.Slat",
+                "deflection": [
+                  0.4363323129985824,
+                  0
+                ]
               }
             }
           }
         },
-        "tag": "landing",
         "landing_gears": {
           "__type__": "RCAIDE.Library.Components.Component.Container",
-          "main_gear": {
-            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
-            "gear_extended": [
-              true,
-              0
-            ]
-          },
           "nose_gear": {
             "__type__": "RCAIDE.Library.Components.Landing_Gear.Nose_Landing_Gear.Nose_Landing_Gear",
             "gear_extended": [
               true,
               0
             ]
-          }
-        },
-        "networks": {
-          "__type__": "RCAIDE.Framework.Networks.Network.Container",
-          "fuel": {
-            "__type__": "RCAIDE.Framework.Networks.Fuel.Fuel",
-            "propulsors": {
-              "__type__": "RCAIDE.Framework.Networks.Network.Container",
-              "starboard_propulsor": {
-                "__type__": "RCAIDE.Library.Components.Powertrain.Propulsors.Turbofan.Turbofan",
-                "offdesign_matching": {
-                  "__type__": "RCAIDE.Framework.Core.Data.Data",
-                  "idle_fallback": {
-                    "__type__": "RCAIDE.Library.Methods.Powertrain.Propulsors.Turbofan.Turbofan_Surrogate.Turbofan_Surrogate",
-                    "_rc_models": {
-                      "__type__": "builtins.dict",
-                      "0": {
-                        "__type__": "RCAIDE.Library.Methods.Powertrain.Propulsors.Turbofan.Turbofan_Surrogate.RatingCodeInterpolator",
-                        "has_isa_variation": [
-                          false,
-                          0
-                        ],
-                        "use_throttle_axis": [
-                          true,
-                          0
-                        ],
-                        "_rbf": {
-                          "__type__": "builtins.dict",
-                          "FN": [
-                            null,
-                            0
-                          ],
-                          "FF": [
-                            null,
-                            0
-                          ]
-                        },
-                        "_col_min": [
-                          [
-                            0.0,
-                            0.0,
-                            0.4
-                          ],
-                          0
-                        ],
-                        "_col_range": [
-                          [
-                            40000.0,
-                            0.85,
-                            0.7300000000461272
-                          ],
-                          0
-                        ]
-                      }
-                    }
-                  }
-                }
-              },
-              "port_propulsor": {
-                "__type__": "RCAIDE.Library.Components.Powertrain.Propulsors.Turbofan.Turbofan",
-                "offdesign_matching": {
-                  "__type__": "RCAIDE.Framework.Core.Data.Data",
-                  "idle_fallback": {
-                    "__type__": "RCAIDE.Library.Methods.Powertrain.Propulsors.Turbofan.Turbofan_Surrogate.Turbofan_Surrogate",
-                    "_rc_models": {
-                      "__type__": "builtins.dict",
-                      "0": {
-                        "__type__": "RCAIDE.Library.Methods.Powertrain.Propulsors.Turbofan.Turbofan_Surrogate.RatingCodeInterpolator",
-                        "has_isa_variation": [
-                          false,
-                          0
-                        ],
-                        "use_throttle_axis": [
-                          true,
-                          0
-                        ],
-                        "_rbf": {
-                          "__type__": "builtins.dict",
-                          "FN": [
-                            null,
-                            0
-                          ],
-                          "FF": [
-                            null,
-                            0
-                          ]
-                        },
-                        "_col_min": [
-                          [
-                            0.0,
-                            0.0,
-                            0.4
-                          ],
-                          0
-                        ],
-                        "_col_range": [
-                          [
-                            40000.0,
-                            0.85,
-                            0.7300000000461272
-                          ],
-                          0
-                        ]
-                      }
-                    }
-                  }
-                }
-              }
-            }
+          },
+          "main_gear": {
+            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
+            "gear_extended": [
+              true,
+              0
+            ]
           }
         }
       }
@@ -21098,47 +21578,7 @@
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "short_field_takeoff",
       "diff": {
-        "wings": {
-          "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
-          "main_wing": {
-            "__type__": "RCAIDE.Library.Components.Wings.Main_Wing.Main_Wing",
-            "control_surfaces": {
-              "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
-              "slat": {
-                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Slat.Slat",
-                "deflection": [
-                  0.4363323129985824,
-                  0
-                ]
-              },
-              "flap": {
-                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Flap.Flap",
-                "deflection": [
-                  0.3490658503988659,
-                  0
-                ]
-              }
-            }
-          }
-        },
         "tag": "short_field_takeoff",
-        "landing_gears": {
-          "__type__": "RCAIDE.Library.Components.Component.Container",
-          "main_gear": {
-            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
-            "gear_extended": [
-              true,
-              0
-            ]
-          },
-          "nose_gear": {
-            "__type__": "RCAIDE.Library.Components.Landing_Gear.Nose_Landing_Gear.Nose_Landing_Gear",
-            "gear_extended": [
-              true,
-              0
-            ]
-          }
-        },
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -21246,6 +21686,46 @@
                 }
               }
             }
+          }
+        },
+        "wings": {
+          "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
+          "main_wing": {
+            "__type__": "RCAIDE.Library.Components.Wings.Main_Wing.Main_Wing",
+            "control_surfaces": {
+              "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
+              "flap": {
+                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Flap.Flap",
+                "deflection": [
+                  0.3490658503988659,
+                  0
+                ]
+              },
+              "slat": {
+                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Slat.Slat",
+                "deflection": [
+                  0.4363323129985824,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        "landing_gears": {
+          "__type__": "RCAIDE.Library.Components.Component.Container",
+          "nose_gear": {
+            "__type__": "RCAIDE.Library.Components.Landing_Gear.Nose_Landing_Gear.Nose_Landing_Gear",
+            "gear_extended": [
+              true,
+              0
+            ]
+          },
+          "main_gear": {
+            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
+            "gear_extended": [
+              true,
+              0
+            ]
           }
         }
       }
@@ -21254,47 +21734,7 @@
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "reverse_thrust",
       "diff": {
-        "wings": {
-          "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
-          "main_wing": {
-            "__type__": "RCAIDE.Library.Components.Wings.Main_Wing.Main_Wing",
-            "control_surfaces": {
-              "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
-              "slat": {
-                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Slat.Slat",
-                "deflection": [
-                  0.4363323129985824,
-                  0
-                ]
-              },
-              "flap": {
-                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Flap.Flap",
-                "deflection": [
-                  0.5235987755982988,
-                  0
-                ]
-              }
-            }
-          }
-        },
         "tag": "reverse_thrust",
-        "landing_gears": {
-          "__type__": "RCAIDE.Library.Components.Component.Container",
-          "main_gear": {
-            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
-            "gear_extended": [
-              true,
-              0
-            ]
-          },
-          "nose_gear": {
-            "__type__": "RCAIDE.Library.Components.Landing_Gear.Nose_Landing_Gear.Nose_Landing_Gear",
-            "gear_extended": [
-              true,
-              0
-            ]
-          }
-        },
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -21402,6 +21842,46 @@
                 }
               }
             }
+          }
+        },
+        "wings": {
+          "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
+          "main_wing": {
+            "__type__": "RCAIDE.Library.Components.Wings.Main_Wing.Main_Wing",
+            "control_surfaces": {
+              "__type__": "RCAIDE.Library.Components.Wings.Wing.Container",
+              "flap": {
+                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Flap.Flap",
+                "deflection": [
+                  0.5235987755982988,
+                  0
+                ]
+              },
+              "slat": {
+                "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Slat.Slat",
+                "deflection": [
+                  0.4363323129985824,
+                  0
+                ]
+              }
+            }
+          }
+        },
+        "landing_gears": {
+          "__type__": "RCAIDE.Library.Components.Component.Container",
+          "nose_gear": {
+            "__type__": "RCAIDE.Library.Components.Landing_Gear.Nose_Landing_Gear.Nose_Landing_Gear",
+            "gear_extended": [
+              true,
+              0
+            ]
+          },
+          "main_gear": {
+            "__type__": "RCAIDE.Library.Components.Landing_Gear.Main_Landing_Gear.Main_Landing_Gear",
+            "gear_extended": [
+              true,
+              0
+            ]
           }
         }
       }
@@ -21413,6 +21893,9 @@
       "sub_analyses": [
         {
           "__type__": "RCAIDE.Framework.Analyses.Aerodynamics.Vortex_Lattice_Method.Vortex_Lattice_Method"
+        },
+        {
+          "__type__": "builtins.NoneType"
         },
         {
           "__type__": "RCAIDE.Framework.Analyses.Atmospheric.US_Standard_1976.US_Standard_1976"
@@ -21486,6 +21969,9 @@
           "__type__": "RCAIDE.Framework.Analyses.Aerodynamics.Vortex_Lattice_Method.Vortex_Lattice_Method"
         },
         {
+          "__type__": "builtins.NoneType"
+        },
+        {
           "__type__": "RCAIDE.Framework.Analyses.Atmospheric.US_Standard_1976.US_Standard_1976"
         },
         {
@@ -21555,6 +22041,9 @@
       "sub_analyses": [
         {
           "__type__": "RCAIDE.Framework.Analyses.Aerodynamics.Vortex_Lattice_Method.Vortex_Lattice_Method"
+        },
+        {
+          "__type__": "builtins.NoneType"
         },
         {
           "__type__": "RCAIDE.Framework.Analyses.Atmospheric.US_Standard_1976.US_Standard_1976"
@@ -21628,6 +22117,9 @@
           "__type__": "RCAIDE.Framework.Analyses.Aerodynamics.Vortex_Lattice_Method.Vortex_Lattice_Method"
         },
         {
+          "__type__": "builtins.NoneType"
+        },
+        {
           "__type__": "RCAIDE.Framework.Analyses.Atmospheric.US_Standard_1976.US_Standard_1976"
         },
         {
@@ -21697,6 +22189,9 @@
       "sub_analyses": [
         {
           "__type__": "RCAIDE.Framework.Analyses.Aerodynamics.Vortex_Lattice_Method.Vortex_Lattice_Method"
+        },
+        {
+          "__type__": "builtins.NoneType"
         },
         {
           "__type__": "RCAIDE.Framework.Analyses.Atmospheric.US_Standard_1976.US_Standard_1976"
@@ -21770,6 +22265,9 @@
           "__type__": "RCAIDE.Framework.Analyses.Aerodynamics.Vortex_Lattice_Method.Vortex_Lattice_Method"
         },
         {
+          "__type__": "builtins.NoneType"
+        },
+        {
           "__type__": "RCAIDE.Framework.Analyses.Atmospheric.US_Standard_1976.US_Standard_1976"
         },
         {
@@ -21839,6 +22337,9 @@
       "sub_analyses": [
         {
           "__type__": "RCAIDE.Framework.Analyses.Aerodynamics.Vortex_Lattice_Method.Vortex_Lattice_Method"
+        },
+        {
+          "__type__": "builtins.NoneType"
         },
         {
           "__type__": "RCAIDE.Framework.Analyses.Atmospheric.US_Standard_1976.US_Standard_1976"
@@ -21912,6 +22413,9 @@
           "__type__": "RCAIDE.Framework.Analyses.Aerodynamics.Vortex_Lattice_Method.Vortex_Lattice_Method"
         },
         {
+          "__type__": "builtins.NoneType"
+        },
+        {
           "__type__": "RCAIDE.Framework.Analyses.Atmospheric.US_Standard_1976.US_Standard_1976"
         },
         {
@@ -21981,6 +22485,9 @@
       "sub_analyses": [
         {
           "__type__": "RCAIDE.Framework.Analyses.Aerodynamics.Vortex_Lattice_Method.Vortex_Lattice_Method"
+        },
+        {
+          "__type__": "builtins.NoneType"
         },
         {
           "__type__": "RCAIDE.Framework.Analyses.Atmospheric.US_Standard_1976.US_Standard_1976"
@@ -23897,7 +24404,7 @@
             0.0,
             0
           ],
-          "config_tag": "cutback",
+          "config_tag": "cruise",
           "solver_type": "root_finder",
           "control_points": [
             16,
@@ -23905,7 +24412,7 @@
           ]
         },
         {
-          "__type__": "RCAIDE.Framework.Mission.Segments.Climb.Constant_Speed_Constant_Rate.Constant_Speed_Constant_Rate",
+          "__type__": "RCAIDE.Framework.Mission.Segments.Climb.Linear_Speed_Constant_Rate.Linear_Speed_Constant_Rate",
           "tag": "climb_to_cruise_4",
           "features": {
             "__type__": "RCAIDE.Framework.Core.Data.Data"
@@ -24346,10 +24853,14 @@
             0
           ],
           "climb_rate": [
-            1.4224,
+            6.096,
             0
           ],
-          "air_speed": [
+          "air_speed_start": [
+            null,
+            0
+          ],
+          "air_speed_end": [
             231.4998,
             0
           ],
@@ -24806,7 +25317,7 @@
             0
           ],
           "distance": [
-            7370000.0,
+            4650000.0,
             0
           ],
           "true_course": [
@@ -26193,7 +26704,7 @@
             0.0,
             0
           ],
-          "config_tag": "cutback",
+          "config_tag": "cruise",
           "solver_type": "root_finder",
           "control_points": [
             16,
