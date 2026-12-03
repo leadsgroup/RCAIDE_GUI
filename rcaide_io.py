@@ -1038,6 +1038,16 @@ def vehicle_dict_to_ui_list_structure(vehicle_dict):
         class_name = type_str.rsplit('.', 1)[-1] if type_str else ''
         return class_name if class_name in {"Economy", "Business", "First"} else "Economy"
 
+    def cabin_exit_to_ui(exit_dict):
+        # Convert one exit pair to GUI data; the exit type is the saved RCAIDE type.
+        type_str = exit_dict.get('__type__', '')
+        class_name = type_str.rsplit('.', 1)[-1] if type_str else 'Type_A'
+        return {
+            "Exit Name":          exit_dict.get("tag", ""),
+            "exit_type":          class_name.replace('_', ' '),
+            "Percent X Location": [exit_dict.get("percent_x_location", 0), 0],
+        }
+
     def cabin_class_to_ui(class_dict):
         # Convert one cabin class to GUI data.
         # RCAIDE may use either spelling.
@@ -1059,6 +1069,7 @@ def vehicle_dict_to_ui_list_structure(vehicle_dict):
             "Seat Length":             [class_dict.get("seat_length", 0), 0],
             "Seat Pitch":              [class_dict.get("seat_pitch", 0), 0],
             "Aisle Width":             [class_dict.get("aisle_width", 0), 0],
+            "exits":                   [cabin_exit_to_ui(e) for e in class_dict.get("exits", {}).values() if is_mapping(e)],
         }
 
         # Keep hidden RCAIDE fields.
@@ -1088,7 +1099,7 @@ def vehicle_dict_to_ui_list_structure(vehicle_dict):
             "cabin_type":                cabin_type_label_for_ui(cabin_dict),
             "Number of Passengers":      [cabin_dict.get("number_of_passengers", 0), 0],
             "Number of Seats":           [cabin_dict.get("number_of_seats", 0), 0],
-            "Type A Door Length":        [cabin_dict.get("type_a_door_length", 0), 0],
+            "Floor Level Exit Length":   [cabin_dict.get("floor_level_exit_length", 0), 0],
             "Galley Lavatory Length":    [cabin_dict.get("galley_lavatory_length", 0), 0],
             "Emergency Exit Seat Pitch": [cabin_dict.get("emergency_exit_seat_pitch", 0), 0],
             "Length":                    [cabin_dict.get("length", 0), 0],
