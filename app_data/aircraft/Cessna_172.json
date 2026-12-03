@@ -198,7 +198,11 @@
                   ],
                   0
                 ]
-              }
+              },
+              "calculated_flag": [
+                false,
+                0
+              ]
             },
             "volume_properties": {
               "__type__": "RCAIDE.Library.Components.Volume_Properties.Volume_Properties",
@@ -263,7 +267,7 @@
               0
             ],
             "sealevel_static_thrust": [
-              3194.266958184607,
+              3194.2669581867394,
               0
             ],
             "sealevel_static_chemical_power": [
@@ -970,10 +974,6 @@
                   0.3191172255193643,
                   0.3086878501926174
                 ],
-                0
-              ],
-              "sweep_distribution": [
-                0.0,
                 0
               ],
               "chord_distribution": [
@@ -14227,7 +14227,7 @@
               ]
             },
             "sealevel_static_power": [
-              104250.64694699616,
+              104250.64694708839,
               0
             ]
           }
@@ -19456,6 +19456,18 @@
               0.0,
               0
             ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
+              0.0,
+              0
+            ],
             "span_fraction_start": [
               0.15,
               0
@@ -19488,8 +19500,7 @@
             "gain": [
               1.0,
               0
-            ],
-            "type": "double_slotted"
+            ]
           },
           "slat": {
             "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Slat.Slat",
@@ -19604,6 +19615,18 @@
               0
             ],
             "span": [
+              0.0,
+              0
+            ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
               0.0,
               0
             ],
@@ -20177,6 +20200,18 @@
               0.0,
               0
             ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
+              0.0,
+              0
+            ],
             "span_fraction_start": [
               0.1,
               0
@@ -20602,6 +20637,18 @@
               0
             ],
             "span": [
+              0.0,
+              0
+            ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
               0.0,
               0
             ],
@@ -21407,7 +21454,6 @@
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "base",
       "diff": {
-        "tag": "base",
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -21424,11 +21470,11 @@
                       "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
                       "polars": {
                         "__type__": "RCAIDE.Framework.Core.Data.Data",
-                        "drag_distribution_func": [
+                        "lift_distribution_func": [
                           null,
                           0
                         ],
-                        "lift_distribution_func": [
+                        "drag_distribution_func": [
                           null,
                           0
                         ]
@@ -21439,14 +21485,14 @@
               }
             }
           }
-        }
+        },
+        "tag": "base"
       }
     },
     {
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "cruise",
       "diff": {
-        "tag": "cruise",
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -21463,11 +21509,11 @@
                       "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
                       "polars": {
                         "__type__": "RCAIDE.Framework.Core.Data.Data",
-                        "drag_distribution_func": [
+                        "lift_distribution_func": [
                           null,
                           0
                         ],
-                        "lift_distribution_func": [
+                        "drag_distribution_func": [
                           null,
                           0
                         ]
@@ -21478,14 +21524,14 @@
               }
             }
           }
-        }
+        },
+        "tag": "cruise"
       }
     },
     {
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "takeoff",
       "diff": {
-        "tag": "takeoff",
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -21502,11 +21548,11 @@
                       "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
                       "polars": {
                         "__type__": "RCAIDE.Framework.Core.Data.Data",
-                        "drag_distribution_func": [
+                        "lift_distribution_func": [
                           null,
                           0
                         ],
-                        "lift_distribution_func": [
+                        "drag_distribution_func": [
                           null,
                           0
                         ]
@@ -21517,14 +21563,14 @@
               }
             }
           }
-        }
+        },
+        "tag": "takeoff"
       }
     },
     {
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "cutback",
       "diff": {
-        "tag": "cutback",
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -21541,11 +21587,11 @@
                       "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
                       "polars": {
                         "__type__": "RCAIDE.Framework.Core.Data.Data",
-                        "drag_distribution_func": [
+                        "lift_distribution_func": [
                           null,
                           0
                         ],
-                        "lift_distribution_func": [
+                        "drag_distribution_func": [
                           null,
                           0
                         ]
@@ -21556,14 +21602,14 @@
               }
             }
           }
-        }
+        },
+        "tag": "cutback"
       }
     },
     {
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "descent",
       "diff": {
-        "tag": "descent",
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -21580,11 +21626,11 @@
                       "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
                       "polars": {
                         "__type__": "RCAIDE.Framework.Core.Data.Data",
-                        "drag_distribution_func": [
+                        "lift_distribution_func": [
                           null,
                           0
                         ],
-                        "lift_distribution_func": [
+                        "drag_distribution_func": [
                           null,
                           0
                         ]
@@ -21595,14 +21641,14 @@
               }
             }
           }
-        }
+        },
+        "tag": "descent"
       }
     },
     {
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "landing",
       "diff": {
-        "tag": "landing",
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -21619,11 +21665,11 @@
                       "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
                       "polars": {
                         "__type__": "RCAIDE.Framework.Core.Data.Data",
-                        "drag_distribution_func": [
+                        "lift_distribution_func": [
                           null,
                           0
                         ],
-                        "lift_distribution_func": [
+                        "drag_distribution_func": [
                           null,
                           0
                         ]
@@ -21634,14 +21680,14 @@
               }
             }
           }
-        }
+        },
+        "tag": "landing"
       }
     },
     {
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "short_field_takeoff",
       "diff": {
-        "tag": "short_field_takeoff",
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
@@ -21658,11 +21704,11 @@
                       "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
                       "polars": {
                         "__type__": "RCAIDE.Framework.Core.Data.Data",
-                        "drag_distribution_func": [
+                        "lift_distribution_func": [
                           null,
                           0
                         ],
-                        "lift_distribution_func": [
+                        "drag_distribution_func": [
                           null,
                           0
                         ]
@@ -21673,7 +21719,8 @@
               }
             }
           }
-        }
+        },
+        "tag": "short_field_takeoff"
       }
     }
   ],

@@ -198,7 +198,11 @@
                   ],
                   0
                 ]
-              }
+              },
+              "calculated_flag": [
+                false,
+                0
+              ]
             },
             "volume_properties": {
               "__type__": "RCAIDE.Library.Components.Volume_Properties.Volume_Properties",
@@ -263,7 +267,7 @@
               0
             ],
             "sealevel_static_thrust": [
-              876.3600394885788,
+              876.3600394885021,
               0
             ],
             "sealevel_static_chemical_power": [
@@ -972,10 +976,6 @@
                 ],
                 0
               ],
-              "sweep_distribution": [
-                0.0,
-                0
-              ],
               "chord_distribution": [
                 [
                   0.1152515686831252,
@@ -1305,7 +1305,7 @@
               ]
             },
             "sealevel_static_power": [
-              16333.589239633082,
+              16333.589239432755,
               0
             ]
           }
@@ -6909,6 +6909,18 @@
               0.0,
               0
             ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
+              0.0,
+              0
+            ],
             "span_fraction_start": [
               0.2,
               0
@@ -6941,8 +6953,7 @@
             "gain": [
               1.0,
               0
-            ],
-            "type": "double_slotted"
+            ]
           },
           "aileron": {
             "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Aileron.Aileron",
@@ -7057,6 +7068,18 @@
               0
             ],
             "span": [
+              0.0,
+              0
+            ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
               0.0,
               0
             ],
@@ -7494,6 +7517,18 @@
               0.0,
               0
             ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
+              0.0,
+              0
+            ],
             "span_fraction_start": [
               0.1,
               0
@@ -7919,6 +7954,18 @@
               0
             ],
             "span": [
+              0.0,
+              0
+            ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
               0.0,
               0
             ],

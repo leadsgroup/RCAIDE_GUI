@@ -198,7 +198,11 @@
                   ],
                   0
                 ]
-              }
+              },
+              "calculated_flag": [
+                false,
+                0
+              ]
             },
             "volume_properties": {
               "__type__": "RCAIDE.Library.Components.Volume_Properties.Volume_Properties",
@@ -2665,10 +2669,6 @@
                 0.0,
                 0
               ],
-              "sweep_distribution": [
-                0.0,
-                0
-              ],
               "chord_distribution": [
                 0.0,
                 0
@@ -3177,11 +3177,11 @@
                   }
                 },
                 "_SLS_reference_thrust_N": [
-                  45039.686741256155,
+                  45041.78887946166,
                   0
                 ],
                 "_SLS_reference_fuel_flow_kg_s": [
-                  0.15249715374336903,
+                  0.1525030659532598,
                   0
                 ]
               }
@@ -4432,7 +4432,11 @@
                   ],
                   0
                 ]
-              }
+              },
+              "calculated_flag": [
+                false,
+                0
+              ]
             },
             "volume_properties": {
               "__type__": "RCAIDE.Library.Components.Volume_Properties.Volume_Properties",
@@ -6899,10 +6903,6 @@
                 0.0,
                 0
               ],
-              "sweep_distribution": [
-                0.0,
-                0
-              ],
               "chord_distribution": [
                 0.0,
                 0
@@ -7411,11 +7411,11 @@
                   }
                 },
                 "_SLS_reference_thrust_N": [
-                  45039.686741256155,
+                  45041.78887946166,
                   0
                 ],
                 "_SLS_reference_fuel_flow_kg_s": [
-                  0.15249715374336903,
+                  0.1525030659532598,
                   0
                 ]
               }
@@ -16253,6 +16253,18 @@
               0.0,
               0
             ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
+              0.0,
+              0
+            ],
             "span_fraction_start": [
               0.15,
               0
@@ -16285,8 +16297,7 @@
             "gain": [
               1.0,
               0
-            ],
-            "type": "double_slotted"
+            ]
           },
           "aileron": {
             "__type__": "RCAIDE.Library.Components.Wings.Control_Surfaces.Aileron.Aileron",
@@ -16401,6 +16412,18 @@
               0
             ],
             "span": [
+              0.0,
+              0
+            ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
               0.0,
               0
             ],
@@ -17239,6 +17262,18 @@
               0
             ],
             "span": [
+              0.0,
+              0
+            ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
               0.0,
               0
             ],
@@ -18282,6 +18317,18 @@
               0
             ],
             "span": [
+              0.0,
+              0
+            ],
+            "root_chord": [
+              0.0,
+              0
+            ],
+            "tip_chord": [
+              0.0,
+              0
+            ],
+            "area": [
               0.0,
               0
             ],
@@ -19363,14 +19410,13 @@
       "__type__": "RCAIDE.Library.Components.Configs.Config.Config",
       "tag": "base",
       "diff": {
-        "tag": "base",
         "networks": {
           "__type__": "RCAIDE.Framework.Networks.Network.Container",
           "fuel": {
             "__type__": "RCAIDE.Framework.Networks.Fuel.Fuel",
             "propulsors": {
               "__type__": "RCAIDE.Framework.Networks.Network.Container",
-              "starboard_propulsor": {
+              "port_propulsor": {
                 "__type__": "RCAIDE.Library.Components.Powertrain.Propulsors.Turboprop.Turboprop",
                 "offdesign_matching": {
                   "__type__": "RCAIDE.Framework.Core.Data.Data",
@@ -19420,7 +19466,7 @@
                   }
                 }
               },
-              "port_propulsor": {
+              "starboard_propulsor": {
                 "__type__": "RCAIDE.Library.Components.Powertrain.Propulsors.Turboprop.Turboprop",
                 "offdesign_matching": {
                   "__type__": "RCAIDE.Framework.Core.Data.Data",
@@ -19472,7 +19518,8 @@
               }
             }
           }
-        }
+        },
+        "tag": "base"
       }
     }
   ],
