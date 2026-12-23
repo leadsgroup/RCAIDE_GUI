@@ -12,7 +12,7 @@ from RCAIDE.Framework.Core import Units
 # ──────────────────────────────────────────────────────────────────────────────
 
 def run_tofl(params, config_tag):
-    from RCAIDE.Library.Methods.Performance import estimate_take_off_field_length
+    from RCAIDE.Library.Methods.Performance import compute_take_off_field_length
     analyses = rcaide_io.rcaide_analyses[config_tag]
     vehicle  = getattr(rcaide_io, "vehicle", None)
 
@@ -22,16 +22,15 @@ def run_tofl(params, config_tag):
     elif vehicle is None or getattr(vehicle.mass_properties, "takeoff", None) is None:
         raise ValueError("Takeoff weight not defined in vehicle. Enter one in the parameters or define it in the aircraft file.")
 
-    return estimate_take_off_field_length(
+    return compute_take_off_field_length(
         analyses=analyses,
         altitude=params["Altitude (m)"],
-        delta_isa=params["Delta ISA (K)"],
-        compute_2nd_seg_climb=params.get("Compute 2nd Seg. Climb", False),
+        delta_ISA=params["Delta ISA (K)"],
     )
 
 
 def run_lfl(params, config_tag):
-    from RCAIDE.Library.Methods.Performance import estimate_landing_field_length
+    from RCAIDE.Library.Methods.Performance import compute_landing_field_length
     analyses = rcaide_io.rcaide_analyses[config_tag]
     vehicle  = getattr(rcaide_io, "vehicle", None)
 
@@ -41,25 +40,32 @@ def run_lfl(params, config_tag):
     elif vehicle is None or getattr(vehicle.mass_properties, "landing", None) is None:
         raise ValueError("Landing weight not defined in vehicle. Enter one in the parameters or define it in the aircraft file.")
 
-    return estimate_landing_field_length(
+    return compute_landing_field_length(
         analyses=analyses,
         altitude=params["Altitude (m)"],
-        delta_isa=params["Delta ISA (K)"],
+        delta_ISA=params["Delta ISA (K)"],
     )
 
 
-def run_stall_speed(params, _config_tag):
-    from RCAIDE.Library.Methods.Performance import estimate_stall_speed
-    return estimate_stall_speed(
-        vehicle_mass=params["Vehicle Mass (kg)"],
-        reference_area=params["Reference Area (m²)"],
+def run_stall_speed(params, config_tag):
+    from RCAIDE.Library.Methods.Performance import compute_stall_speed
+    analyses = rcaide_io.rcaide_analyses[config_tag]
+
+    # a weight of zero takes the takeoff mass of the vehicle
+    weight = params.get("Weight (kg)", 0.0)
+    if not weight or weight <= 0:
+        weight = None
+
+    return compute_stall_speed(
+        analyses=analyses,
         altitude=params["Altitude (m)"],
-        maximum_lift_coefficient=params["Max CL"],
+        delta_ISA=params["Delta ISA (K)"],
+        weight=weight,
     )
 
 
 def run_vn_diagram(params, config_tag):
-    from RCAIDE.Library.Methods.Performance import generate_V_n_diagram
+    from RCAIDE.Library.Methods.Performance import compute_V_n_diagram
     analyses = rcaide_io.rcaide_analyses[config_tag]
     vehicle  = getattr(rcaide_io, "vehicle", None)
 
@@ -76,9 +82,8 @@ def run_vn_diagram(params, config_tag):
     _check(getattr(fe, "negative_limit_load",      None), "vehicle.flight_envelope.negative_limit_load")
     _check(getattr(fe, "category",                 None), "vehicle.flight_envelope.category")
     _check(getattr(fe, "minimum_lift_coefficient", None), "vehicle.flight_envelope.minimum_lift_coefficient")
-    _check(getattr(fe, "maximum_lift_coefficient", None), "vehicle.flight_envelope.maximum_lift_coefficient")
 
-    return generate_V_n_diagram(
+    return compute_V_n_diagram(
         analyses=analyses,
         altitude=params["Altitude (m)"],
         delta_ISA=params["Delta ISA (K)"],
@@ -96,7 +101,7 @@ def run_payload_range(params, config_tag):
 
 
 def run_aero_polars(params, config_tag):
-    from RCAIDE.Library.Methods.Performance import aircraft_aerodynamic_analysis
+    from RCAIDE.Library.Methods.Performance import compute_aircraft_aerodynamic_polars
     analyses = rcaide_io.rcaide_analyses[config_tag]
     n_pts = int(params["Number of Points"])
     aoa_min = params["AoA Min (deg)"] * Units.degrees
@@ -105,7 +110,7 @@ def run_aero_polars(params, config_tag):
     altitude = params["Altitude (m)"]
     aoa_array = np.atleast_2d(np.linspace(aoa_min, aoa_max, n_pts)).T
     mach_array = np.ones_like(aoa_array) * mach
-    return aircraft_aerodynamic_analysis(
+    return compute_aircraft_aerodynamic_polars(
         analyses=analyses,
         angle_of_attacks=aoa_array,
         mach_numbers=mach_array,
@@ -130,7 +135,7 @@ def run_load_trim(params, config_tag):
 
 
 def run_aerostructures(params, config_tag):
-    from RCAIDE.Library.Methods.Performance import aircraft_aerostructural_analysis
+    from RCAIDE.Library.Methods.Performance import compute_aircraft_aerostructural_polars
     analyses = rcaide_io.rcaide_analyses[config_tag]
     if analyses.aerostructures is None:
         raise ValueError(
@@ -148,7 +153,7 @@ def run_aerostructures(params, config_tag):
     # one flight condition
     alpha   = np.array([[params["Angle of Attack (deg)"] * Units.degrees]])
     mach    = np.ones_like(alpha) * params["Mach Number"]
-    results = aircraft_aerostructural_analysis(
+    results = compute_aircraft_aerostructural_polars(
         analyses=analyses,
         angle_of_attacks=alpha,
         mach_numbers=mach,
@@ -166,22 +171,19 @@ def run_aerostructures(params, config_tag):
 # ──────────────────────────────────────────────────────────────────────────────
 
 def format_tofl(result):
-    if isinstance(result, tuple):
-        tofl, gradient = result
-        return [
-            ("Take-Off Field Length", f"{tofl:.1f}", "m"),
-            ("2nd Segment Climb Gradient", f"{gradient:.4f}", ""),
-        ]
-    return [("Take-Off Field Length", f"{result:.1f}", "m")]
+    return [("Take-Off Field Length", f"{result.field_length[0, 0]:.1f}", "m"),
+            ("2nd Segment Climb Gradient", f"{result.second_segment_climb_gradient[0, 0]:.4f}", "")]
 
 
 def format_lfl(result):
-    return [("Landing Field Length", f"{result:.1f}", "m")]
+    return [("Landing Field Length", f"{result.field_length[0, 0]:.1f}", "m")]
 
 
 def format_stall_speed(result):
-    return [("Stall Speed", f"{result:.2f}", "m/s"),
-            ("Stall Speed", f"{result / Units.knots:.2f}", "kts")]
+    stall_speed = result.stall_speed[0, 0]
+    return [("Stall Speed", f"{stall_speed:.2f}", "m/s"),
+            ("Stall Speed", f"{stall_speed / Units.knots:.2f}", "kts"),
+            ("Maximum Lift Coefficient", f"{result.maximum_lift_coefficient[0, 0]:.3f}", "")]
 
 
 def format_vn_diagram(result):
@@ -559,7 +561,6 @@ ANALYSIS_REGISTRY = {
             ("Altitude (m)", "float", 0.0),
             ("Delta ISA (K)", "float", 0.0),
             ("Takeoff Weight (kg)", "float", 0.0),
-            ("Compute 2nd Seg. Climb", "bool", True),
         ],
         "requires_mission": False,
         "requires_analyses": True,
@@ -581,13 +582,12 @@ ANALYSIS_REGISTRY = {
     },
     "Stall Speed": {
         "parameters": [
-            ("Vehicle Mass (kg)", "float", 0.0),
-            ("Reference Area (m²)", "float", 0.0),
             ("Altitude (m)", "float", 0.0),
-            ("Max CL", "float", 1.5),
+            ("Delta ISA (K)", "float", 0.0),
+            ("Weight (kg)", "float", 0.0),
         ],
         "requires_mission": False,
-        "requires_analyses": False,
+        "requires_analyses": True,
         "runner": run_stall_speed,
         "plotter": None,
         "formatter": format_stall_speed,

@@ -20946,7 +20946,7 @@
         0
       ],
       "V2_VS_ratio": [
-        1.21,
+        1.13,
         0
       ],
       "maximum_dynamic_pressure": [
@@ -20955,10 +20955,6 @@
       ],
       "maximum_mach_operational": [
         0.0,
-        0
-      ],
-      "maximum_lift_coefficient": [
-        null,
         0
       ],
       "minimum_lift_coefficient": [

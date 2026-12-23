@@ -99,24 +99,26 @@ def test_json_load(filename):
 
 
 # ===========================================================================
-# 2. Stall speed — no state needed, pure arithmetic
+# 2. Stall speed — from the estimated maximum lift coefficient of a configuration
 # ===========================================================================
 
-def test_stall_speed():
-    """Stall speed must be a positive scalar in m/s."""
-    from tabs.performance.analysis_registry import run_stall_speed
+def test_stall_speed_cessna_172():
+    """Stall speed and maximum lift coefficient must be positive for the Cessna 172 cruise config."""
+    from tabs.performance.analysis_registry import run_stall_speed, format_stall_speed
+    load_aircraft('Cessna_172.json')
     result = run_stall_speed(
         {
-            'Vehicle Mass (kg)':   1156.0,
-            'Reference Area (m²)': 16.2,
-            'Altitude (m)':        0.0,
-            'Max CL':              1.5,
+            'Altitude (m)':  0.0,
+            'Delta ISA (K)': 0.0,
+            'Weight (kg)':   0.0,   # uses vehicle.mass_properties.takeoff
         },
-        _config_tag=None,
+        config_tag='cruise',
     )
-    assert isinstance(result, (int, float, np.floating)), 'result should be a scalar'
-    assert result > 0, 'stall speed must be positive'
-    print(f'  Stall speed: {result:.2f} m/s')
+    stall_speed = result.stall_speed[0, 0]
+    assert stall_speed > 0, 'stall speed must be positive'
+    assert result.maximum_lift_coefficient[0, 0] > 0, 'maximum lift coefficient must be positive'
+    assert len(format_stall_speed(result)) == 3
+    print(f'  Cessna 172 stall speed: {stall_speed:.2f} m/s, CLmax {result.maximum_lift_coefficient[0, 0]:.3f}')
 
 
 # ===========================================================================
@@ -125,19 +127,19 @@ def test_stall_speed():
 
 def test_tofl_atr72():
     """TOFL must return a positive length for the ATR-72 takeoff config."""
-    from tabs.performance.analysis_registry import run_tofl
+    from tabs.performance.analysis_registry import run_tofl, format_tofl
     load_aircraft('ATR_72.json')
     result = run_tofl(
         {
             'Altitude (m)':           0.0,
             'Delta ISA (K)':          0.0,
             'Takeoff Weight (kg)':    0.0,   # uses vehicle.mass_properties.takeoff
-            'Compute 2nd Seg. Climb': False,
         },
         config_tag='takeoff',
     )
-    tofl = result[0] if isinstance(result, tuple) else result
+    tofl = result.field_length[0, 0]
     assert tofl > 0, 'TOFL must be positive'
+    assert len(format_tofl(result)) == 2
     print(f'  ATR-72 TOFL: {tofl:.1f} m')
 
 
@@ -157,8 +159,9 @@ def test_lfl_atr72():
         },
         config_tag='landing',
     )
-    assert result > 0, 'LFL must be positive'
-    print(f'  ATR-72 LFL: {result:.1f} m')
+    lfl = result.field_length[0, 0]
+    assert lfl > 0, 'LFL must be positive'
+    print(f'  ATR-72 LFL: {lfl:.1f} m')
 
 
 # ===========================================================================
@@ -233,7 +236,7 @@ def test_wing_structure_boeing_737():
     """The Performance tab runner must return what RCAIDE returns for analyses built by hand."""
     from tabs.performance.analysis_registry import run_aerostructures, format_aerostructures
     from RCAIDE.Framework.Core import Units
-    from RCAIDE.Library.Methods.Performance import aircraft_aerostructural_analysis
+    from RCAIDE.Library.Methods.Performance import compute_aircraft_aerostructural_polars
     load_aircraft('Boeing_737_800.json')
     save_analyses_with_aerostructures(beam_elements=100)
 
@@ -254,7 +257,7 @@ def test_wing_structure_boeing_737():
     analyses.append(RCAIDE.Framework.Analyses.Planets.Earth())
     analyses.append(RCAIDE.Framework.Analyses.Atmospheric.US_Standard_1976())
     alpha     = np.array([[2.0 * Units.degrees]])
-    reference = aircraft_aerostructural_analysis(analyses=analyses, angle_of_attacks=alpha,
+    reference = compute_aircraft_aerostructural_polars(analyses=analyses, angle_of_attacks=alpha,
                                                  mach_numbers=np.ones_like(alpha) * 0.78, altitude=10000.0)
 
     assert result.deflection.shape == (1, 101, 3), 'one flight condition, 101 beam nodes'

@@ -257,8 +257,8 @@ class MultiDisciplinaryWidget(TabWidget):
     _ANALYSIS_DESCRIPTIONS = {
         "Take-Off Field Length": (
             "Estimates the minimum runway length required for the aircraft to safely lift off, "
-            "accounting for altitude, temperature, and weight. Optionally computes the "
-            "second-segment climb gradient for obstacle clearance certification."
+            "accounting for altitude, temperature, and weight. Also gives the "
+            "second-segment climb gradient with one engine out."
         ),
         "Landing Field Length": (
             "Estimates the minimum runway length required to bring the aircraft to a full stop "
@@ -266,7 +266,8 @@ class MultiDisciplinaryWidget(TabWidget):
         ),
         "Stall Speed": (
             "Calculates the minimum airspeed at which the aircraft can maintain controlled level "
-            "flight for a given weight, altitude, and maximum lift coefficient."
+            "flight for a given weight and altitude, from the estimated maximum lift coefficient "
+            "of the selected configuration."
         ),
         "V-n Diagram": (
             "Generates the structural flight envelope showing allowable load factors as a function "
