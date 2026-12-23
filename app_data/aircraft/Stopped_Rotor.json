@@ -1761,9 +1761,9 @@
               0.0,
               0
             ],
-            "electronic_speed_controller": {
-              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Electronic_Speed_Controller.Electronic_Speed_Controller",
-              "tag": "propeller_esc_1",
+            "inverter": {
+              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Inverter.Inverter",
+              "tag": "propeller_inverter_1",
               "mass_properties": {
                 "__type__": "RCAIDE.Library.Components.Mass_Properties.Mass_Properties",
                 "mass": [
@@ -1886,10 +1886,6 @@
               ],
               "efficiency": [
                 0.95,
-                0
-              ],
-              "nominal_voltage": [
-                588.0,
                 0
               ]
             },
@@ -18197,9 +18193,9 @@
               0.0,
               0
             ],
-            "electronic_speed_controller": {
-              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Electronic_Speed_Controller.Electronic_Speed_Controller",
-              "tag": "propeller_esc_12",
+            "inverter": {
+              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Inverter.Inverter",
+              "tag": "propeller_inverter_12",
               "mass_properties": {
                 "__type__": "RCAIDE.Library.Components.Mass_Properties.Mass_Properties",
                 "mass": [
@@ -18322,10 +18318,6 @@
               ],
               "efficiency": [
                 0.95,
-                0
-              ],
-              "nominal_voltage": [
-                588.0,
                 0
               ]
             },
@@ -33397,9 +33389,9 @@
               0.0,
               0
             ],
-            "electronic_speed_controller": {
-              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Electronic_Speed_Controller.Electronic_Speed_Controller",
-              "tag": "lift_rotor_esc_1",
+            "inverter": {
+              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Inverter.Inverter",
+              "tag": "lift_rotor_inverter_1",
               "mass_properties": {
                 "__type__": "RCAIDE.Library.Components.Mass_Properties.Mass_Properties",
                 "mass": [
@@ -33522,10 +33514,6 @@
               ],
               "efficiency": [
                 0.95,
-                0
-              ],
-              "nominal_voltage": [
-                1176.0,
                 0
               ]
             },
@@ -48710,9 +48698,9 @@
               0.0,
               0
             ],
-            "electronic_speed_controller": {
-              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Electronic_Speed_Controller.Electronic_Speed_Controller",
-              "tag": "lift_rotor_esc_2",
+            "inverter": {
+              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Inverter.Inverter",
+              "tag": "lift_rotor_inverter_2",
               "mass_properties": {
                 "__type__": "RCAIDE.Library.Components.Mass_Properties.Mass_Properties",
                 "mass": [
@@ -48835,10 +48823,6 @@
               ],
               "efficiency": [
                 0.95,
-                0
-              ],
-              "nominal_voltage": [
-                1176.0,
                 0
               ]
             },
@@ -64023,9 +64007,9 @@
               0.0,
               0
             ],
-            "electronic_speed_controller": {
-              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Electronic_Speed_Controller.Electronic_Speed_Controller",
-              "tag": "lift_rotor_esc_3",
+            "inverter": {
+              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Inverter.Inverter",
+              "tag": "lift_rotor_inverter_3",
               "mass_properties": {
                 "__type__": "RCAIDE.Library.Components.Mass_Properties.Mass_Properties",
                 "mass": [
@@ -64148,10 +64132,6 @@
               ],
               "efficiency": [
                 0.95,
-                0
-              ],
-              "nominal_voltage": [
-                1176.0,
                 0
               ]
             },
@@ -79336,9 +79316,9 @@
               0.0,
               0
             ],
-            "electronic_speed_controller": {
-              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Electronic_Speed_Controller.Electronic_Speed_Controller",
-              "tag": "lift_rotor_esc_4",
+            "inverter": {
+              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Inverter.Inverter",
+              "tag": "lift_rotor_inverter_4",
               "mass_properties": {
                 "__type__": "RCAIDE.Library.Components.Mass_Properties.Mass_Properties",
                 "mass": [
@@ -79461,10 +79441,6 @@
               ],
               "efficiency": [
                 0.95,
-                0
-              ],
-              "nominal_voltage": [
-                1176.0,
                 0
               ]
             },
@@ -94649,9 +94625,9 @@
               0.0,
               0
             ],
-            "electronic_speed_controller": {
-              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Electronic_Speed_Controller.Electronic_Speed_Controller",
-              "tag": "lift_rotor_esc_5",
+            "inverter": {
+              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Inverter.Inverter",
+              "tag": "lift_rotor_inverter_5",
               "mass_properties": {
                 "__type__": "RCAIDE.Library.Components.Mass_Properties.Mass_Properties",
                 "mass": [
@@ -94774,10 +94750,6 @@
               ],
               "efficiency": [
                 0.95,
-                0
-              ],
-              "nominal_voltage": [
-                1176.0,
                 0
               ]
             },
@@ -109962,9 +109934,9 @@
               0.0,
               0
             ],
-            "electronic_speed_controller": {
-              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Electronic_Speed_Controller.Electronic_Speed_Controller",
-              "tag": "lift_rotor_esc_6",
+            "inverter": {
+              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Inverter.Inverter",
+              "tag": "lift_rotor_inverter_6",
               "mass_properties": {
                 "__type__": "RCAIDE.Library.Components.Mass_Properties.Mass_Properties",
                 "mass": [
@@ -110087,10 +110059,6 @@
               ],
               "efficiency": [
                 0.95,
-                0
-              ],
-              "nominal_voltage": [
-                1176.0,
                 0
               ]
             },
@@ -125275,9 +125243,9 @@
               0.0,
               0
             ],
-            "electronic_speed_controller": {
-              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Electronic_Speed_Controller.Electronic_Speed_Controller",
-              "tag": "lift_rotor_esc_7",
+            "inverter": {
+              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Inverter.Inverter",
+              "tag": "lift_rotor_inverter_7",
               "mass_properties": {
                 "__type__": "RCAIDE.Library.Components.Mass_Properties.Mass_Properties",
                 "mass": [
@@ -125400,10 +125368,6 @@
               ],
               "efficiency": [
                 0.95,
-                0
-              ],
-              "nominal_voltage": [
-                1176.0,
                 0
               ]
             },
@@ -140588,9 +140552,9 @@
               0.0,
               0
             ],
-            "electronic_speed_controller": {
-              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Electronic_Speed_Controller.Electronic_Speed_Controller",
-              "tag": "lift_rotor_esc_8",
+            "inverter": {
+              "__type__": "RCAIDE.Library.Components.Powertrain.Modulators.Inverter.Inverter",
+              "tag": "lift_rotor_inverter_8",
               "mass_properties": {
                 "__type__": "RCAIDE.Library.Components.Mass_Properties.Mass_Properties",
                 "mass": [
@@ -140713,10 +140677,6 @@
               ],
               "efficiency": [
                 0.95,
-                0
-              ],
-              "nominal_voltage": [
-                1176.0,
                 0
               ]
             },
@@ -161517,18 +161477,20 @@
             },
             "structural": {
               "__type__": "RCAIDE.Framework.Core.Data.Data",
-              "rib": [
-                false,
-                0
-              ],
-              "front_spar_percent_chord": [
-                0.1,
-                0
-              ],
-              "rear_spar_percent_chord": [
-                0.6,
-                0
-              ]
+              "front_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.1,
+                  0
+                ]
+              },
+              "rear_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.6,
+                  0
+                ]
+              }
             },
             "airfoil": {
               "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
@@ -161860,18 +161822,20 @@
             },
             "structural": {
               "__type__": "RCAIDE.Framework.Core.Data.Data",
-              "rib": [
-                false,
-                0
-              ],
-              "front_spar_percent_chord": [
-                0.1,
-                0
-              ],
-              "rear_spar_percent_chord": [
-                0.6,
-                0
-              ]
+              "front_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.1,
+                  0
+                ]
+              },
+              "rear_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.6,
+                  0
+                ]
+              }
             },
             "airfoil": {
               "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
@@ -162203,18 +162167,20 @@
             },
             "structural": {
               "__type__": "RCAIDE.Framework.Core.Data.Data",
-              "rib": [
-                false,
-                0
-              ],
-              "front_spar_percent_chord": [
-                0.1,
-                0
-              ],
-              "rear_spar_percent_chord": [
-                0.6,
-                0
-              ]
+              "front_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.1,
+                  0
+                ]
+              },
+              "rear_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.6,
+                  0
+                ]
+              }
             },
             "airfoil": {
               "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
@@ -162546,18 +162512,20 @@
             },
             "structural": {
               "__type__": "RCAIDE.Framework.Core.Data.Data",
-              "rib": [
-                false,
-                0
-              ],
-              "front_spar_percent_chord": [
-                0.1,
-                0
-              ],
-              "rear_spar_percent_chord": [
-                0.6,
-                0
-              ]
+              "front_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.1,
+                  0
+                ]
+              },
+              "rear_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.6,
+                  0
+                ]
+              }
             },
             "airfoil": {
               "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
@@ -162889,18 +162857,20 @@
             },
             "structural": {
               "__type__": "RCAIDE.Framework.Core.Data.Data",
-              "rib": [
-                false,
-                0
-              ],
-              "front_spar_percent_chord": [
-                0.1,
-                0
-              ],
-              "rear_spar_percent_chord": [
-                0.6,
-                0
-              ]
+              "front_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.1,
+                  0
+                ]
+              },
+              "rear_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.6,
+                  0
+                ]
+              }
             },
             "airfoil": {
               "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
@@ -163375,19 +163345,20 @@
         },
         "structural": {
           "__type__": "RCAIDE.Framework.Core.Data.Data",
-          "rib": [
-            false,
-            0
-          ],
-          "front_spar_percent_chord": [
-            0.1,
-            0
-          ],
-          "rear_spar_percent_chord": [
-            0.6,
-            0
-          ],
-          "stringer_percent_chords": []
+          "front_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "percent_chord_location": [
+              0.1,
+              0
+            ]
+          },
+          "rear_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "percent_chord_location": [
+              0.6,
+              0
+            ]
+          }
         },
         "winglet_fraction": [
           0.0,
@@ -163977,19 +163948,20 @@
         },
         "structural": {
           "__type__": "RCAIDE.Framework.Core.Data.Data",
-          "rib": [
-            false,
-            0
-          ],
-          "front_spar_percent_chord": [
-            0.1,
-            0
-          ],
-          "rear_spar_percent_chord": [
-            0.6,
-            0
-          ],
-          "stringer_percent_chords": []
+          "front_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "percent_chord_location": [
+              0.1,
+              0
+            ]
+          },
+          "rear_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "percent_chord_location": [
+              0.6,
+              0
+            ]
+          }
         },
         "winglet_fraction": [
           0.0,

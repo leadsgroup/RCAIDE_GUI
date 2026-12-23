@@ -15025,18 +15025,20 @@
             },
             "structural": {
               "__type__": "RCAIDE.Framework.Core.Data.Data",
-              "rib": [
-                false,
-                0
-              ],
-              "front_spar_percent_chord": [
-                0.1,
-                0
-              ],
-              "rear_spar_percent_chord": [
-                0.6,
-                0
-              ]
+              "front_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.1,
+                  0
+                ]
+              },
+              "rear_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.6,
+                  0
+                ]
+              }
             },
             "airfoil": {
               "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
@@ -15368,18 +15370,20 @@
             },
             "structural": {
               "__type__": "RCAIDE.Framework.Core.Data.Data",
-              "rib": [
-                false,
-                0
-              ],
-              "front_spar_percent_chord": [
-                0.1,
-                0
-              ],
-              "rear_spar_percent_chord": [
-                0.6,
-                0
-              ]
+              "front_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.1,
+                  0
+                ]
+              },
+              "rear_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.6,
+                  0
+                ]
+              }
             },
             "airfoil": {
               "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
@@ -15711,18 +15715,20 @@
             },
             "structural": {
               "__type__": "RCAIDE.Framework.Core.Data.Data",
-              "rib": [
-                false,
-                0
-              ],
-              "front_spar_percent_chord": [
-                0.1,
-                0
-              ],
-              "rear_spar_percent_chord": [
-                0.6,
-                0
-              ]
+              "front_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.1,
+                  0
+                ]
+              },
+              "rear_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.6,
+                  0
+                ]
+              }
             },
             "airfoil": {
               "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
@@ -16054,18 +16060,20 @@
             },
             "structural": {
               "__type__": "RCAIDE.Framework.Core.Data.Data",
-              "rib": [
-                false,
-                0
-              ],
-              "front_spar_percent_chord": [
-                0.1,
-                0
-              ],
-              "rear_spar_percent_chord": [
-                0.6,
-                0
-              ]
+              "front_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.1,
+                  0
+                ]
+              },
+              "rear_spar": {
+                "__type__": "RCAIDE.Framework.Core.Data.Data",
+                "percent_chord_location": [
+                  0.6,
+                  0
+                ]
+              }
             },
             "airfoil": {
               "__type__": "RCAIDE.Library.Components.Airfoils.Airfoil.Airfoil",
@@ -16864,19 +16872,20 @@
         },
         "structural": {
           "__type__": "RCAIDE.Framework.Core.Data.Data",
-          "rib": [
-            false,
-            0
-          ],
-          "front_spar_percent_chord": [
-            0.1,
-            0
-          ],
-          "rear_spar_percent_chord": [
-            0.6,
-            0
-          ],
-          "stringer_percent_chords": []
+          "front_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "percent_chord_location": [
+              0.1,
+              0
+            ]
+          },
+          "rear_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "percent_chord_location": [
+              0.6,
+              0
+            ]
+          }
         },
         "dynamic_pressure_ratio": [
           1.0,
@@ -17304,19 +17313,20 @@
         },
         "structural": {
           "__type__": "RCAIDE.Framework.Core.Data.Data",
-          "rib": [
-            false,
-            0
-          ],
-          "front_spar_percent_chord": [
-            0.1,
-            0
-          ],
-          "rear_spar_percent_chord": [
-            0.6,
-            0
-          ],
-          "stringer_percent_chords": []
+          "front_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "percent_chord_location": [
+              0.1,
+              0
+            ]
+          },
+          "rear_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "percent_chord_location": [
+              0.6,
+              0
+            ]
+          }
         },
         "dynamic_pressure_ratio": [
           0.9,
@@ -17744,19 +17754,20 @@
         },
         "structural": {
           "__type__": "RCAIDE.Framework.Core.Data.Data",
-          "rib": [
-            false,
-            0
-          ],
-          "front_spar_percent_chord": [
-            0.1,
-            0
-          ],
-          "rear_spar_percent_chord": [
-            0.6,
-            0
-          ],
-          "stringer_percent_chords": []
+          "front_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "percent_chord_location": [
+              0.1,
+              0
+            ]
+          },
+          "rear_spar": {
+            "__type__": "RCAIDE.Framework.Core.Data.Data",
+            "percent_chord_location": [
+              0.6,
+              0
+            ]
+          }
         },
         "dynamic_pressure_ratio": [
           1.0,

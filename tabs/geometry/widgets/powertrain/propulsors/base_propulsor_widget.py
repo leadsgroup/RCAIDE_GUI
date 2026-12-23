@@ -56,11 +56,10 @@ MOTOR_FIELDS = [
     ("Motor Efficiency", Units.Unitless, "motor.efficiency"),
 ]
 
-# Electronic speed controller settings used by electric propulsors.
-ESC_FIELDS = [
-    ("Electronic Speed Controller", Units.Heading, ""),
-    ("ESC Bus Voltage", Units.Unitless, "electronic_speed_controller.bus_voltage"),
-    ("ESC Efficiency", Units.Unitless, "electronic_speed_controller.efficiency"),
+# Inverter settings used by electric propulsors.
+INVERTER_FIELDS = [
+    ("Inverter", Units.Heading, ""),
+    ("Inverter Efficiency", Units.Unitless, "inverter.efficiency"),
 ]
 
 # Open-rotor settings used by the electric rotor propulsor.

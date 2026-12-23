@@ -298,7 +298,7 @@ def test_wing_structure_stiffer_skin_bends_less():
         unit_picker.set_index(2)
         field.setText('13.0')
     _, wing = frame.get_data_values()
-    assert abs(wing.structural.top_skin_thickness - 0.013) < 1e-12, 'millimeters were not converted to meters'
+    assert abs(wing.structural.top_skin.thickness - 0.013) < 1e-12, 'millimeters were not converted to meters'
     for config in rcaide_io.rcaide_configs:
         config.wings.main_wing.structural = wing.structural
 
@@ -334,8 +334,8 @@ def test_wing_structure_json_round_trip():
     structural = rcaide_io.vehicle.wings.main_wing.structural
     assert type(structural.material) is RCAIDE.Library.Attributes.Materials.Aluminum_2024_Alloy
     assert structural.front_spar.type == 'I_Beam'
-    assert structural.front_spar.w_cap == 0.08 and structural.front_spar.t_cap == 0.01
-    assert list(rcaide_io.vehicle.wings.main_wing.segments.values())[0].structural.front_spar_percent_chord == 0.15
+    assert structural.front_spar.cap_width == 0.08 and structural.front_spar.cap_thickness == 0.01
+    assert list(rcaide_io.vehicle.wings.main_wing.segments.values())[0].structural.front_spar.percent_chord_location == 0.15
 
     # and the form shows the same values again
     form = wing_form_data()
