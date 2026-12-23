@@ -72,8 +72,8 @@ class WingSectionWidget(QWidget):
 
         # spar positions start from those of a new RCAIDE segment
         structural = RCAIDE.Library.Components.Wings.Segments.Segment().structural
-        self.data_entry_widget.load_data({"Front Spar Percent Chord": [structural.front_spar_percent_chord, 0],
-                                          "Rear Spar Percent Chord":  [structural.rear_spar_percent_chord, 0]})
+        self.data_entry_widget.load_data({"Front Spar Percent Chord": [structural.front_spar.percent_chord_location, 0],
+                                          "Rear Spar Percent Chord":  [structural.rear_spar.percent_chord_location, 0]})
 
         # Delete button
         # delete_button = QPushButton("Delete Wing Segment", self)
@@ -173,9 +173,9 @@ class WingSectionWidget(QWidget):
         segment.dihedral_outboard     = data["Dihedral Outboard"][0]
         segment.sweeps.quarter_chord  = data["Quarter Chord Sweep"][0]
         if data["Front Spar Percent Chord"][0] is not None:
-            segment.structural.front_spar_percent_chord = data["Front Spar Percent Chord"][0]
+            segment.structural.front_spar.percent_chord_location = data["Front Spar Percent Chord"][0]
         if data["Rear Spar Percent Chord"][0] is not None:
-            segment.structural.rear_spar_percent_chord  = data["Rear Spar Percent Chord"][0]
+            segment.structural.rear_spar.percent_chord_location  = data["Rear Spar Percent Chord"][0]
         
         
         airfoil_type                  = data.get("Airfoil Type", None)

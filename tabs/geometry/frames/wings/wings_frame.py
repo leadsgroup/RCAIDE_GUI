@@ -26,17 +26,18 @@ class WingsFrame(GeometryFrame):
 
     # wing box structure used by the aerostructural analysis
     structural_units_labels = [
-        ("Front Spar Web Thickness", Units.Length, "structural.front_spar.t_web"),
-        ("Rear Spar Web Thickness", Units.Length, "structural.rear_spar.t_web"),
-        ("Front Spar Cap Width", Units.Length, "structural.front_spar.w_cap"),
-        ("Rear Spar Cap Width", Units.Length, "structural.rear_spar.w_cap"),
-        ("Front Spar Cap Thickness", Units.Length, "structural.front_spar.t_cap"),
-        ("Rear Spar Cap Thickness", Units.Length, "structural.rear_spar.t_cap"),
-        ("Top Skin Thickness", Units.Length, "structural.top_skin_thickness"),
-        ("Bottom Skin Thickness", Units.Length, "structural.bottom_skin_thickness"),
-        ("Stringer Smeared Thickness", Units.Length, "structural.stringer_smeared_thickness"),
-        ("Rib Spacing", Units.Length, "structural.rib_spacing"),
-        ("Rib Thickness", Units.Length, "structural.rib_thickness"),
+        ("Front Spar Web Thickness", Units.Length, "structural.front_spar.web_thickness"),
+        ("Rear Spar Web Thickness", Units.Length, "structural.rear_spar.web_thickness"),
+        ("Front Spar Cap Width", Units.Length, "structural.front_spar.cap_width"),
+        ("Rear Spar Cap Width", Units.Length, "structural.rear_spar.cap_width"),
+        ("Front Spar Cap Thickness", Units.Length, "structural.front_spar.cap_thickness"),
+        ("Rear Spar Cap Thickness", Units.Length, "structural.rear_spar.cap_thickness"),
+        ("Top Skin Thickness", Units.Length, "structural.top_skin.thickness"),
+        ("Bottom Skin Thickness", Units.Length, "structural.bottom_skin.thickness"),
+        ("Top Skin Stringer Smeared Thickness", Units.Length, "structural.top_skin.stringer_smeared_thickness"),
+        ("Bottom Skin Stringer Smeared Thickness", Units.Length, "structural.bottom_skin.stringer_smeared_thickness"),
+        ("Rib Spacing", Units.Length, "structural.rib.spacing"),
+        ("Rib Thickness", Units.Length, "structural.rib.thickness"),
     ]
 
     # materials that carry the stiffness and strength properties the beam model reads

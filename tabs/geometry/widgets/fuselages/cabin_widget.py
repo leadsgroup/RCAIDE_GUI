@@ -21,6 +21,7 @@ class CabinWidget(QWidget):
         "cabin_type",
         "Number of Passengers",
         "Number of Seats",
+        "Floor Level Exit Length",
         "Type A Door Length",
         "Galley Lavatory Length",
         "Emergency Exit Seat Pitch",
@@ -32,6 +33,7 @@ class CabinWidget(QWidget):
         "tag",
         "number_of_passengers",
         "number_of_seats",
+        "floor_level_exit_length",
         "type_a_door_length",
         "galley_lavatory_length",
         "emergency_exit_seat_pitch",
@@ -72,7 +74,7 @@ class CabinWidget(QWidget):
         data_units_labels = [
             ("Number of Passengers", Units.Count),
             ("Number of Seats", Units.Count),
-            ("Type A Door Length", Units.Length),
+            ("Floor Level Exit Length", Units.Length),
             ("Galley Lavatory Length", Units.Length),
             ("Emergency Exit Seat Pitch", Units.Length),
             ("Length", Units.Length),
@@ -142,7 +144,7 @@ class CabinWidget(QWidget):
         cabin.tag = data["Cabin Name"]
         cabin.number_of_passengers = int(data["Number of Passengers"][0])
         cabin.number_of_seats = int(data["Number of Seats"][0])
-        cabin.type_a_door_length = data["Type A Door Length"][0]
+        cabin.floor_level_exit_length = data["Floor Level Exit Length"][0]
         cabin.galley_lavatory_length = data["Galley Lavatory Length"][0]
         cabin.emergency_exit_seat_pitch = data["Emergency Exit Seat Pitch"][0]
         cabin.length = data["Length"][0]

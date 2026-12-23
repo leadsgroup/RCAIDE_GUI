@@ -10,14 +10,16 @@ from PyQt6.QtWidgets import (QHBoxLayout, QLabel,
                              QLineEdit, QPushButton, QSizePolicy, QSpacerItem,
                              QVBoxLayout, QWidget, QFrame, QComboBox)
 
-from utilities import Units
+from utilities import Units, clear_layout
 from common_widgets import DataEntryWidget
+from tabs.geometry.widgets.fuselages.cabin_exit_widget import CabinExitWidget
 
 
 class CabinClassWidget(QWidget):
     # Visible fields; preserve everything else.
     visible_data_keys = {
         "class_type",
+        "exits",
         "Number of Passengers",
         "Number of Seats Abreast",
         "Number of Rows",
@@ -46,6 +48,7 @@ class CabinClassWidget(QWidget):
         self.on_delete = on_delete
         self.data_entry_widget: DataEntryWidget | None = None
         self.header_layout = QHBoxLayout()
+        self.exits_layout = QVBoxLayout()
         # Hidden fields restored on save.
         self.preserved_data = {}
         self.init_ui(section_data)
@@ -87,6 +90,18 @@ class CabinClassWidget(QWidget):
         #adding data entry widget (labels) to main layout
         main_layout.addWidget(self.data_entry_widget)
 
+        # exit pairs of the class
+        exits_header_layout = QHBoxLayout()
+        exits_header_layout.addItem(QSpacerItem(80, 5, QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum))
+        exits_header_layout.addWidget(QLabel("<b>Exits</b>"))
+        add_exit_button = QPushButton("Add Exit")
+        add_exit_button.setStyleSheet("color:#dbe7ff; font-weight:500; margin:0; padding:0;")
+        add_exit_button.clicked.connect(self.add_exit)
+        exits_header_layout.addWidget(add_exit_button)
+        exits_header_layout.addItem(QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum))
+        main_layout.addLayout(exits_header_layout)
+        main_layout.addLayout(self.exits_layout)
+
         # Add horizontal bar
         line_bar = QFrame()
         line_bar.setFrameShape(QFrame.Shape.HLine)
@@ -97,6 +112,19 @@ class CabinClassWidget(QWidget):
             self.load_data_values(section_data)
 
         self.setLayout(main_layout)
+
+    def add_exit(self):
+        widget = CabinExitWidget(self.exits_layout.count(), self.delete_exit)
+        self.exits_layout.addWidget(widget)
+
+    def delete_exit(self, index):
+        item = self.exits_layout.itemAt(index)
+        if item and item.widget():
+            widget = item.widget()
+            self.exits_layout.removeWidget(widget)
+            widget.deleteLater()
+        for i in range(self.exits_layout.count()):
+            self.exits_layout.itemAt(i).widget().index = i
 
     def create_rcaide_structure(self, data):
         #creating the correct class type based on user selection
@@ -164,6 +192,12 @@ class CabinClassWidget(QWidget):
         data.update(self.preserved_data)
         data_si.update(self.preserved_data)
         classtype = self.create_rcaide_structure(data_si)
+        # exits are components appended to the class
+        data["exits"] = []
+        for i in range(self.exits_layout.count()):
+            exit_data, cabin_exit = self.exits_layout.itemAt(i).widget().get_data_values()
+            data["exits"].append(exit_data)
+            classtype.append_exit(cabin_exit)
         data["Number of Rows"] = [classtype.number_of_rows, 0]
         data["Number of Seats"] = [classtype.number_of_seats, 0]
         data_si["Number of Rows"] = [classtype.number_of_rows, 0]
@@ -181,6 +215,9 @@ class CabinClassWidget(QWidget):
         self.data_entry_widget.load_data(section_data)
         if "class_type" in section_data:
             self.class_type_combo.setCurrentText(section_data["class_type"])
+        clear_layout(self.exits_layout)
+        for exit_data in section_data.get("exits", []):
+            self.exits_layout.addWidget(CabinExitWidget(self.exits_layout.count(), self.delete_exit, exit_data))
 
     def delete_clicked(self):
         #calling on_delete callback when delete button is pressed

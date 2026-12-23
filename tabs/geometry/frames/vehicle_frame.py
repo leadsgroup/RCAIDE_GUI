@@ -50,7 +50,6 @@ class VehicleFrame(GeometryFrame):
         ("Design Cruise Altitude",   Units.Length,    "flight_envelope.design_cruise_altitude"),
         ("Design Range",             Units.Length,    "flight_envelope.design_range"),
         ("V2/VS Ratio",              Units.Unitless,  "flight_envelope.V2_VS_ratio"),
-        ("Maximum Lift Coefficient", Units.Unitless,  "flight_envelope.maximum_lift_coefficient"),
         ("Minimum Lift Coefficient", Units.Unitless,  "flight_envelope.minimum_lift_coefficient"),
         # Aircraft Category and FAR Part rendered as QComboBoxes (excluded from DataEntryWidget)
         ("Aircraft Category",        Units.Unitless,  "flight_envelope.category"),
